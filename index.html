@@ -24,6 +24,87 @@
       --split-card: #1d2126;
       --split-card-hover: #262b32;
       --accent-amber: #f5b942;
+      --ui-brightness: 1;
+    }
+
+    body.light-mode {
+      --bg-radial: radial-gradient(circle at 44% 45%, #e2eef8 0%, #c7dcf0 56%, #a8c6e4 100%);
+      --panel-bg: rgba(244, 248, 252, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.16);
+      --cyan: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --split-card: #ffffff;
+      --split-card-hover: #f1f5f9;
+    }
+
+    body.light-mode .top-bar {
+      background: rgba(248, 250, 252, 0.85);
+      color: #0f172a;
+      border-bottom-color: rgba(15, 23, 42, 0.1);
+    }
+
+    body.light-mode .right-rail {
+      background: rgba(244, 248, 252, 0.94);
+      border-left-color: rgba(15, 23, 42, 0.12);
+    }
+
+    body.light-mode .circle-ctrl,
+    body.light-mode .grid-btn {
+      border-color: rgba(15, 23, 42, 0.35);
+      color: #0f172a;
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    body.light-mode .tile-label {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    body.light-mode .quick-dest-card {
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    body.light-mode .btn {
+      background: rgba(15, 23, 42, 0.08);
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    body.light-mode .btn.primary {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0369a1;
+    }
+
+    body.light-mode .btn.go {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    body.light-mode .btn.danger {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+
+    body.light-mode .btn.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    body.light-mode .nav-panel {
+      background: rgba(248, 250, 252, 0.95);
+      color: #0f172a;
+    }
+
+    body.light-mode .nav-input {
+      background: rgba(15, 23, 42, 0.06);
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.2);
     }
 
     * {
@@ -53,6 +134,29 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) 74px;
       overflow: hidden;
+      filter: brightness(var(--ui-brightness));
+      transition: filter 0.15s ease, transform 0.25s ease;
+    }
+
+    .full-stage.rotated-90 {
+      width: 100dvh;
+      height: 100vw;
+      transform: rotate(90deg) translateY(-100%);
+      transform-origin: top left;
+    }
+
+    .night-light-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 140;
+      background: rgba(255, 149, 36, 0.22);
+      mix-blend-mode: multiply;
+      display: none;
+    }
+
+    .night-light-overlay.active {
+      display: block;
     }
 
     .main-col {
@@ -65,7 +169,6 @@
       overflow: hidden;
     }
 
-    /* Barra lateral derecha fija de 74px */
     .right-rail {
       width: 74px;
       background: var(--panel-bg);
@@ -121,7 +224,6 @@
       background: rgba(255, 255, 255, 0.12);
     }
 
-    /* Barra flotante de volumen multimedia */
     .vol-bar {
       position: absolute;
       top: 42px;
@@ -163,6 +265,7 @@
       flex-wrap: wrap;
       flex-shrink: 0;
       z-index: 20;
+      touch-action: none;
     }
 
     .status-pills {
@@ -201,6 +304,182 @@
       padding: 0;
     }
 
+    .view-page.gmaps-full {
+      padding: 0;
+      position: relative;
+      background: #0b1320;
+    }
+
+    .view-page.webframe-full {
+      padding: 0;
+      background: #070c14;
+    }
+
+    .webframe-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .webframe-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(10, 19, 34, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .webframe-url-pill {
+      flex: 1;
+      min-width: 120px;
+      font-size: 11px;
+      color: #9eb3c8;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 4px 9px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .webframe-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .webframe-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #0b111a;
+    }
+
+    .webframe-blocked-banner {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(7, 13, 24, 0.88);
+    }
+
+    .webframe-blocked-banner.visible {
+      display: flex;
+    }
+
+    .gmaps-embed-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gmaps-search-bar {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      width: min(450px, calc(100% - 28px));
+      background: #ffffff;
+      padding: 7px 8px;
+      border-radius: 28px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .gmaps-search-bar input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 8px 12px;
+      font-size: 15px;
+      color: #0f172a;
+      background: transparent;
+    }
+
+    .gmaps-search-bar button {
+      background: #1a73e8;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .gmaps-search-bar button:hover {
+      background: #1557b0;
+    }
+
+    .gmaps-embed-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .view-page.spotify-full {
+      padding: 0;
+      background: #000000;
+    }
+
+    .spotify-embed-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .spotify-fallback-card {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 35%, #193b28 0%, #0b1118 68%, #05070a 100%);
+    }
+
+    .spotify-fallback-card.visible {
+      display: flex;
+    }
+
+    .spotify-fallback-box {
+      width: min(460px, 100%);
+      background: rgba(15, 23, 36, 0.95);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 22px;
+      padding: 22px;
+      color: #f8fafc;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spotify-embed-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     /* ===================== PANTALLA NAVEGAR SPLIT-SCREEN ===================== */
     .split-dashboard {
       width: 100%;
@@ -231,7 +510,6 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
-    /* Contenedor único #mapHost que aloja a #realMap entre #page-home y #page-maps */
     #mapHost {
       position: relative;
       width: 100%;
@@ -245,7 +523,6 @@
       z-index: 1;
     }
 
-    /* Tarjeta flotante superior izquierda "Buscar" */
     .map-search-card {
       position: absolute;
       top: 12px;
@@ -332,7 +609,6 @@
       color: #e2e8f0;
     }
 
-    /* Botones flotantes de zoom, modo pin y centrado GPS */
     .map-zoom-stack {
       position: absolute;
       left: 12px;
@@ -372,7 +648,6 @@
       background: rgba(255, 255, 255, 0.16);
     }
 
-    /* Indicador inferior central de calle / ruta / pin */
     .map-road-pill {
       position: absolute;
       left: 50%;
@@ -393,7 +668,6 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
-    /* Círculo negro inferior derecho con velocidad en km/h */
     .map-speed-badge {
       position: absolute;
       right: 12px;
@@ -425,7 +699,6 @@
       text-transform: uppercase;
     }
 
-    /* Selector de capas de mapa (Normal, Relieve, Satélite) */
     .map-layer-bar {
       position: absolute;
       top: 12px;
@@ -492,7 +765,6 @@
       display: flex;
     }
 
-    /* Columna derecha (~38%): destinos visitados reales arriba + reproductor inferior derecho */
     .split-right-pane {
       width: 100%;
       height: 100%;
@@ -536,7 +808,6 @@
       transform: scale(0.99);
     }
 
-    /* Contenedor deslizable (swipe-left) para eliminar elementos del historial */
     .swipe-row-wrap {
       position: relative;
       width: 100%;
@@ -596,7 +867,6 @@
       transition: transform 0.2s ease-out;
     }
 
-    /* Tarjeta inferior derecha: Reproductor con carátula de fondo y controles */
     .split-player-card {
       position: relative;
       width: 100%;
@@ -708,6 +978,7 @@
       max-height: 76dvh;
       align-content: center;
       justify-items: center;
+      touch-action: pan-y;
     }
 
     @media (max-width: 680px) and (orientation: portrait) {
@@ -715,6 +986,121 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         max-height: 80dvh;
       }
+    }
+
+    #page-apps .card.reordering-active {
+      border: 1.5px solid rgba(255, 255, 255, 0.42) !important;
+      border-radius: 26px !important;
+      background: rgba(10, 22, 38, 0.45) !important;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 40px rgba(0, 0, 0, 0.45);
+      transition: all 0.2s ease;
+    }
+
+    .apps-reorder-top-bar {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .apps-reorder-top-bar.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .reorder-action-pill {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .reorder-action-pill.hover-danger {
+      background: rgba(220, 38, 38, 0.92);
+      border-color: #fca5a5;
+      transform: scale(1.06);
+    }
+
+    .tile-btn.drag-slot-placeholder {
+      position: relative;
+    }
+
+    .tile-btn.drag-slot-placeholder > * {
+      opacity: 0 !important;
+    }
+
+    .tile-btn.drag-slot-placeholder::after {
+      content: "";
+      position: absolute;
+      inset: 2px 10px;
+      border: 2px solid rgba(255, 255, 255, 0.58);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .drag-floating-clone {
+      position: fixed;
+      z-index: 200;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.14);
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.65));
+      transition: transform 0.08s ease-out;
+    }
+
+    .drag-floating-clone .sq-icon {
+      border-color: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35), 0 14px 30px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    .edge-page-zone {
+      position: fixed;
+      top: 56px;
+      bottom: 24px;
+      width: 44px;
+      z-index: 160;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .edge-page-zone.left {
+      left: 0;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.35), transparent);
+      border-radius: 0 18px 18px 0;
+    }
+
+    .edge-page-zone.right {
+      right: 74px;
+      background: linear-gradient(270deg, rgba(56, 189, 248, 0.35), transparent);
+      border-radius: 18px 0 0 18px;
+    }
+
+    .edge-page-zone.active {
+      opacity: 1;
     }
 
     .tile-btn {
@@ -738,6 +1124,14 @@
       display: grid;
       place-items: center;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .sq-icon img.custom-app-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .sq-icon.maps-ic {
@@ -829,16 +1223,19 @@
     .btn.primary {
       background: #0284c7;
       border-color: #38bdf8;
+      color: #ffffff;
     }
 
     .btn.go {
       background: #16a34a;
       border-color: #4ade80;
+      color: #ffffff;
     }
 
     .btn.danger {
       background: #dc2626;
       border-color: #f87171;
+      color: #ffffff;
     }
 
     .btn.active {
@@ -876,7 +1273,7 @@
     .nav-input {
       width: 100%;
       background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
+      color: var(--text);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 10px;
       padding: 8px 10px;
@@ -910,6 +1307,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      color: #ffffff;
     }
 
     .steps-box {
@@ -932,6 +1330,7 @@
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 12px;
+      color: #f8fafc;
     }
 
     .gps-dot {
@@ -1006,6 +1405,7 @@
     .cal-cell.today {
       background: #0284c7;
       border-color: #38bdf8;
+      color: #ffffff;
       font-weight: 800;
     }
 
@@ -1056,6 +1456,240 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 14px;
       gap: 10px;
+    }
+
+    .app-manager-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .app-manager-row:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .app-manager-mini-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(9, 22, 39, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 14px;
+      color: var(--cyan);
+    }
+
+    .app-manager-mini-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preset-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .preset-icon-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .preset-icon-btn:hover {
+      transform: scale(1.05);
+      border-color: #38bdf8;
+    }
+
+    .preset-icon-btn.selected {
+      background: rgba(2, 132, 199, 0.35);
+      border-color: #5ce1ff;
+      box-shadow: 0 0 0 2px rgba(92, 225, 255, 0.3);
+    }
+
+    .app-toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .app-toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .app-toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(148, 163, 184, 0.35);
+      transition: 0.2s;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .app-toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    .app-toggle-switch input:checked + .app-toggle-slider {
+      background-color: #22c55e;
+    }
+
+    .app-toggle-switch input:checked + .app-toggle-slider:before {
+      transform: translateX(20px);
+    }
+
+    .qs-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 130;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .qs-backdrop.open {
+      display: flex;
+    }
+
+    .qs-panel {
+      width: min(620px, 100%);
+      background: rgba(14, 24, 40, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 16px;
+      color: #f8fafc;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qs-brightness-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 10px 16px;
+    }
+
+    .qs-brightness-row input[type="range"] {
+      flex: 1;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .qs-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .qs-pills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .qs-pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 12px 12px;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .qs-pill-btn.active {
+      background: #0284c7;
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
+
+    .recents-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 18, 0.86);
+      backdrop-filter: blur(10px);
+      z-index: 135;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px;
+      color: #f8fafc;
+    }
+
+    .recents-backdrop.open {
+      display: flex;
+    }
+
+    .recents-carousel {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      align-items: center;
+      padding: 16px 4px;
+      flex: 1;
+    }
+
+    .recent-task-card {
+      position: relative;
+      min-width: 240px;
+      max-width: 260px;
+      height: 190px;
+      background: linear-gradient(155deg, rgba(16, 36, 62, 0.96), rgba(9, 19, 34, 0.98));
+      border: 1px solid rgba(92, 225, 255, 0.28);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+      touch-action: pan-x;
     }
 
     /* ===================== REPRODUCTOR DE MÚSICA COMPLETO ===================== */
@@ -1438,7 +2072,6 @@
       border-color: rgba(255, 255, 255, 0.2);
     }
 
-    /* Vista Now Playing */
     .np-overlay {
       position: fixed;
       inset: 0;
@@ -1576,10 +2209,11 @@
   </style>
 </head>
 <body>
-  <div class="full-stage">
+  <div class="night-light-overlay" id="nightLightOverlay"></div>
+
+  <div class="full-stage" id="fullStage">
     <!-- Columna principal del tablero -->
-    <main class="main-col">
-      <!-- Barra superior de estado: fecha, hora de 12 horas, batería y Bluetooth -->
+    <main class="main-col" id="mainCol">
       <div class="top-bar" id="globalTopBar">
         <span id="fullDateTop" style="text-transform:capitalize;">miércoles, 9 de diciembre de 2026</span>
         <div class="status-pills">
@@ -1589,7 +2223,6 @@
         </div>
       </div>
 
-      <!-- Barra flotante de volumen multimedia -->
       <div class="vol-bar" id="volBar">
         <strong style="font-size:13px;">Multimedia</strong>
         <span id="volEmoji">🔊</span>
@@ -1601,9 +2234,7 @@
       <!-- ===================== VISTA 1: NAVEGAR SPLIT-SCREEN (#page-home) ===================== -->
       <section class="view-page home-split-page" id="page-home">
         <div class="split-dashboard">
-          <!-- Columna izquierda (~62%): Mapa interactivo con tarjeta Buscar, pin, ruta y km/h -->
           <div class="split-map-pane" id="splitMapPane">
-            <!-- Tarjeta flotante superior izquierda "Buscar" + destinos reales visitados -->
             <div class="map-search-card" id="homeSearchCard">
               <div class="map-search-header" onclick="toggleSearchCardBody()">
                 <div style="display:flex; align-items:center; gap:8px;">
@@ -1632,14 +2263,13 @@
               </div>
             </div>
 
-            <!-- Selector rápido de modo de mapa en la vista split (Normal, Relieve y Satélite) -->
             <div class="map-layer-bar" id="splitLayerBar" aria-label="Modo de mapa">
               <button type="button" class="map-layer-btn active" data-layer="normal" onclick="setMapLayerMode('normal')">Normal</button>
               <button type="button" class="map-layer-btn" data-layer="relief" onclick="setMapLayerMode('relief')">Relieve</button>
               <button type="button" class="map-layer-btn" data-layer="satellite" onclick="setMapLayerMode('satellite')">Satélite</button>
+              <button type="button" class="map-layer-btn" onclick="openGoogleMapsExternal()" title="Abrir Google Maps dentro de la web app">Google Maps</button>
             </div>
 
-            <!-- Controles flotantes de zoom, modo pin y centrado GPS -->
             <div class="map-zoom-stack">
               <button class="map-zoom-btn" type="button" onclick="zoomMap(1)" title="Acercar">+</button>
               <button class="map-zoom-btn" type="button" onclick="zoomMap(-1)" title="Alejar">−</button>
@@ -1647,24 +2277,19 @@
               <button class="map-zoom-btn" type="button" onclick="centerOnGps()" title="Centrar en mi ubicación GPS" style="font-size:14px;">⌖</button>
             </div>
 
-            <!-- Indicador inferior central de vía / ruta / pin -->
             <div class="map-road-pill" id="homeRoadPill">GPS listo · Toca el mapa para poner pin</div>
 
-            <!-- Círculo negro inferior derecho con velocidad en km/h -->
             <div class="map-speed-badge" title="Velocidad actual">
               <span class="map-speed-num" id="homeSpeedNum">0</span>
               <span class="map-speed-unit">km/h</span>
             </div>
 
-            <!-- Ancla donde #mapHost vive cuando está en #page-home -->
             <div id="splitMapAnchor" style="width:100%; height:100%;"></div>
           </div>
 
-          <!-- Columna derecha (~38%): historial de lugares visitados arriba + reproductor inferior derecho -->
           <div class="split-right-pane">
             <div class="visited-places-stack" id="visitedPlacesStack"></div>
 
-            <!-- Tarjeta inferior derecha: Reproductor de música con carátula de fondo y controles -->
             <div class="split-player-card" id="splitPlayerCard" onclick="openNowPlayingOrMusic()">
               <img id="splitPlayerCover" class="split-player-cover-img" src="" alt="" style="display:none;" />
               <div class="split-player-scrim"></div>
@@ -1676,7 +2301,7 @@
                 <button
                   type="button"
                   class="btn"
-                  style="padding:4px 9px; font-size:11px; background:rgba(15,23,42,0.75); border-color:rgba(255,255,255,0.22);"
+                  style="padding:4px 9px; font-size:11px; background:rgba(15,23,42,0.75); color:#ffffff; border-color:rgba(255,255,255,0.22);"
                   onclick="event.stopPropagation(); openPage('music');"
                   title="Abrir biblioteca musical"
                 >
@@ -1716,10 +2341,18 @@
       </section>
 
       <!-- ===================== VISTA 2: CUADRÍCULA DE APLICACIONES (#page-apps) ===================== -->
-      <section class="view-page active" id="page-apps">
-        <div class="card" style="background:transparent; border:none; padding:4px 8px;">
+      <section class="view-page active" id="page-apps" style="position:relative;">
+        <div class="apps-reorder-top-bar" id="appsReorderTopBar">
+          <div class="reorder-action-pill" id="reorderHidePill">
+            <span>✕</span>
+            <span>Ocultar del menú</span>
+          </div>
+        </div>
+        <div class="edge-page-zone left" id="edgeZoneLeft">‹</div>
+        <div class="edge-page-zone right" id="edgeZoneRight">›</div>
+        <div class="card" id="appsGridCard" style="background:transparent; border:none; padding:4px 8px;">
           <div class="grid-4x2" id="gridP1">
-            <button class="tile-btn" type="button" onclick="openPage('home')">
+            <button class="tile-btn" data-app-id="home" type="button" onclick="handleAppTileClick('home')">
               <div class="sq-icon nav-ic">
                 <svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
@@ -1745,13 +2378,13 @@
                   <path d="M48 44L84 8" stroke="rgba(255,255,255,0.45)" stroke-width="5" stroke-linecap="round"/>
                   <path d="M41.5 14.5C42.3 13.1 44.3 13.1 45.1 14.5L63.5 55.5C64.2 57.1 62.7 58.8 61.1 58.2L43.3 51.6L25.5 58.2C23.9 58.8 22.4 57.1 23.1 55.5L41.5 14.5Z" fill="rgba(4,24,48,0.34)"/>
                   <path d="M40 12.5L21.4 54.2C20.7 55.8 22.2 57.5 23.8 56.9L40 50.9V12.5Z" fill="url(#navArrowLeft)"/>
-                  <path d="M40 12.5L58.6 54.2C59.3 55.8 57.8 57.5 56.2 56.9L40 50.9V12.5Z" fill="url(#navArrowRight)"/>
+                  <path d="M40 12.5L58.6 54.2C59.3 57.8 57.5 56.2 56.9 50.9L40 50.9V12.5Z" fill="url(#navArrowRight)"/>
                 </svg>
               </div>
               <span class="tile-label">Navegar</span>
             </button>
 
-            <button class="tile-btn" type="button" onclick="openPage('maps')">
+            <button class="tile-btn" data-app-id="maps" type="button" onclick="handleAppTileClick('maps')">
               <div class="sq-icon maps-ic">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21 3 6"/>
@@ -1761,7 +2394,7 @@
               <span class="tile-label">Mapas</span>
             </button>
 
-            <button class="tile-btn" type="button" onclick="openPage('video')">
+            <button class="tile-btn" data-app-id="video" type="button" onclick="handleAppTileClick('video')">
               <div class="sq-icon">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <rect x="3" y="5" width="18" height="13" rx="2"/><polygon points="10 9 15 11.5 10 14 10 9" fill="currentColor"/><line x1="8" y1="21" x2="16" y2="21"/>
@@ -1770,7 +2403,7 @@
               <span class="tile-label">Video</span>
             </button>
 
-            <button class="tile-btn" type="button" onclick="openPage('phone')">
+            <button class="tile-btn" data-app-id="phone" type="button" onclick="handleAppTileClick('phone')">
               <div class="sq-icon">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
@@ -1779,7 +2412,7 @@
               <span class="tile-label">Teléfono</span>
             </button>
 
-            <button class="tile-btn" type="button" onclick="openPage('settings')">
+            <button class="tile-btn" data-app-id="settings" type="button" onclick="handleAppTileClick('settings')">
               <div class="sq-icon cfg-ic">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l-.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -1788,7 +2421,7 @@
               <span class="tile-label">Ajustes</span>
             </button>
 
-            <button class="tile-btn" type="button" onclick="openPage('btmusic')">
+            <button class="tile-btn" data-app-id="btmusic" type="button" onclick="handleAppTileClick('btmusic')">
               <div class="sq-icon">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/>
@@ -1797,7 +2430,7 @@
               <span class="tile-label">Música Bluetooth</span>
             </button>
 
-            <button class="tile-btn" type="button" onclick="openPage('radio')">
+            <button class="tile-btn" data-app-id="radio" type="button" onclick="handleAppTileClick('radio')">
               <div class="sq-icon">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="16" cy="14" r="2.5"/><line x1="7" y1="12" x2="11" y2="12"/><line x1="7" y1="16" x2="11" y2="16"/><line x1="6" y1="8" x2="18" y2="3"/>
@@ -1806,7 +2439,7 @@
               <span class="tile-label">Radio</span>
             </button>
 
-            <button class="tile-btn" type="button" onclick="openPage('music')">
+            <button class="tile-btn" data-app-id="music" type="button" onclick="handleAppTileClick('music')">
               <div class="sq-icon">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4l3-6h3"/><path d="M14 12l3 6"/>
@@ -1814,8 +2447,10 @@
               </div>
               <span class="tile-label">Música</span>
             </button>
+          </div>
 
-            <button class="tile-btn" type="button" onclick="openPage('calendar')">
+          <div class="grid-4x2" id="gridP2" style="display:none;">
+            <button class="tile-btn" data-app-id="calendar" type="button" onclick="handleAppTileClick('calendar')">
               <div class="sq-icon cal-ic">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
@@ -1823,16 +2458,77 @@
               </div>
               <span class="tile-label">Calendario</span>
             </button>
-          </div>
 
-          <div class="grid-4x2" id="gridP2" style="display:none;">
-            <button class="tile-btn" type="button" onclick="openPage('audio')">
+            <button class="tile-btn" data-app-id="audio" type="button" onclick="handleAppTileClick('audio')">
               <div class="sq-icon">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <line x1="6" y1="4" x2="6" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/>
                 </svg>
               </div>
               <span class="tile-label">Audio</span>
+            </button>
+
+            <button class="tile-btn" data-app-id="spotify" type="button" onclick="handleAppTileClick('spotify')">
+              <div class="sq-icon" style="background:rgba(22, 163, 74, 0.25); color:#4ade80;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/><path d="M8 10c2.5-1 5.5-1 8 0"/><path d="M8.5 13c2-.7 5-.7 7 0"/><path d="M9.5 16c1.5-.5 3.5-.5 5 0"/>
+                </svg>
+              </div>
+              <span class="tile-label">Spotify</span>
+            </button>
+
+            <button class="tile-btn" data-app-id="gmaps" type="button" onclick="handleAppTileClick('gmaps')">
+              <div class="sq-icon" style="background: linear-gradient(145deg, #27c58b 0%, #2a97c2 52%, #3968e3 100%); color:#ffffff; border-color: rgba(255, 255, 255, 0.35);">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.75C7.99594 2.75 4.75 5.99594 4.75 10C4.75 14.95 10.62 20.18 11.43 20.88C11.76 21.16 12.24 21.16 12.57 20.88C13.38 20.18 19.25 14.95 19.25 10C19.25 5.99594 16.0041 2.75 12 2.75ZM12 13.25C13.7949 13.25 15.25 11.7949 15.25 10C15.25 8.20507 13.7949 6.75 12 6.75C10.2051 6.75 8.75 8.20507 8.75 10C8.75 11.7949 10.2051 13.25 12 13.25Z" fill="#ffffff"/>
+                </svg>
+              </div>
+              <span class="tile-label">Google Maps</span>
+            </button>
+
+            <button class="tile-btn" data-app-id="deezer" type="button" onclick="handleAppTileClick('deezer')">
+              <div class="sq-icon" style="background:rgba(168, 85, 247, 0.25); color:#e879f9;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 16h4v2H3z"/><path d="M8 14h4v4H8z"/><path d="M13 11h4v7h-4z"/><path d="M18 7h4v11h-4z"/>
+                </svg>
+              </div>
+              <span class="tile-label">Deezer</span>
+            </button>
+
+            <button class="tile-btn" data-app-id="youtube" type="button" onclick="handleAppTileClick('youtube')">
+              <div class="sq-icon" style="background:rgba(220, 38, 38, 0.28); color:#f87171;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="6" width="18" height="12" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="tile-label">YouTube</span>
+            </button>
+
+            <button class="tile-btn" data-app-id="ytmusic" type="button" onclick="handleAppTileClick('ytmusic')">
+              <div class="sq-icon" style="background:rgba(239, 68, 68, 0.25); color:#fca5a5;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="tile-label">YT Music</span>
+            </button>
+
+            <button class="tile-btn" data-app-id="netflix" type="button" onclick="handleAppTileClick('netflix')">
+              <div class="sq-icon" style="background:rgba(185, 28, 28, 0.3); color:#f87171;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 19V5l12 14V5"/>
+                </svg>
+              </div>
+              <span class="tile-label">Netflix</span>
+            </button>
+
+            <button class="tile-btn" data-app-id="whatsapp" type="button" onclick="handleAppTileClick('whatsapp')">
+              <div class="sq-icon" style="background:rgba(34, 197, 94, 0.24); color:#4ade80;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </div>
+              <span class="tile-label">WhatsApp</span>
             </button>
           </div>
 
@@ -1849,7 +2545,10 @@
           <div class="nav-panel">
             <div class="card-top">
               <h2>Mapas · Navegación Real</h2>
-              <button class="btn" type="button" onclick="openPage('apps')">Menú</button>
+              <div style="display:flex; gap:6px;">
+                <button class="btn primary" type="button" onclick="openGoogleMapsExternal()">Google Maps</button>
+                <button class="btn" type="button" onclick="openPage('apps')">Menú</button>
+              </div>
             </div>
 
             <div class="gps-status-chip" id="gpsStatusChip">
@@ -2001,7 +2700,7 @@
               <section>
                 <div class="m-sec-head">
                   <h2>Tus artistas favoritos</h2>
-                  <label class="btn" style="padding:5px 11px; font-size:12px; cursor:pointer;">
+                  <label class="btn" style="padding:5px 11px; font-size:12px; cursor:pointer; color:#ffffff;">
                     + Subir canciones
                     <input type="file" id="audInput" accept="audio/*" multiple hidden />
                   </label>
@@ -2115,6 +2814,91 @@
         </div>
       </section>
 
+      <!-- ===================== VISTA SPOTIFY EMBED PANTALLA COMPLETA ===================== -->
+      <section class="view-page spotify-full" id="page-spotify">
+        <div class="spotify-embed-wrap">
+          <div class="spotify-fallback-card" id="spotifyFallbackCard">
+            <div class="spotify-fallback-box">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <strong style="font-size:16px; color:#4ade80;">Spotify · Conexión bloqueada en marco incrustado</strong>
+                <button class="btn" type="button" style="padding:4px 10px; color:#ffffff;" onclick="openPage('apps')">Menú</button>
+              </div>
+              <p id="spotifyDiagReason" style="margin:0; font-size:13px; line-height:1.45; color:#cbd5e1;">
+                Spotify rechazó o bloqueó la carga dentro de este visor (común por restricciones de sesión, bloqueo de cookies de terceros, modo sin conexión o apertura desde archivo local).
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+                <button class="btn go" type="button" onclick="retrySpotifyEmbed()">Reintentar aquí</button>
+                <button class="btn" type="button" style="color:#ffffff;" onclick="openPage('music')">Ir a Música local</button>
+              </div>
+            </div>
+          </div>
+          <iframe
+            id="spotifyEmbedFrame"
+            class="spotify-embed-frame"
+            data-testid="embed-iframe"
+            src="https://open.spotify.com/playlist/1G0HrQxxKl9Vv948yAiTcL?go=1&sp_cid=cef69e4c-5a7d-4f88-b18e-8e5fafba3466&utm_source=embed_player_p&utm_medium=mobile&si=1c59348715634bd2&nd=1&dlsi=406145c4500d4b5a"
+            width="100%"
+            height="100%"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        </div>
+      </section>
+
+      <!-- ===================== VISTA GOOGLE MAPS EMBED PANTALLA COMPLETA ===================== -->
+      <section class="view-page gmaps-full" id="page-gmaps">
+        <div class="gmaps-embed-wrap">
+          <form class="gmaps-search-bar" onsubmit="buscarDestinoGmaps(event)">
+            <input type="text" id="inputDestinoGmaps" placeholder="Buscar destino..." required />
+            <button type="submit">Ir</button>
+          </form>
+          <iframe id="visorMapaGmaps" class="gmaps-embed-frame" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <!-- ===================== VISTA VISOR WEB INTEGRADO EN LA MISMA WEB APP (#page-webframe) ===================== -->
+      <section class="view-page webframe-full" id="page-webframe">
+        <div class="webframe-shell">
+          <div class="webframe-topbar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="btn" type="button" style="padding:4px 10px; font-size:12px;" onclick="openPage('apps')">← Menú</button>
+              <strong style="font-size:13px;" id="webframeAppTitle">Aplicación web</strong>
+            </div>
+            <div class="webframe-url-pill" id="webframeCurrentUrl">about:blank</div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button class="btn" type="button" style="padding:4px 9px; font-size:12px;" onclick="reloadWebframeApp()">↻ Recargar</button>
+              <button class="btn" type="button" style="padding:4px 9px; font-size:12px;" onclick="openPage('settings')">⚙ Ajustes</button>
+            </div>
+          </div>
+
+          <div class="webframe-stage">
+            <div class="webframe-blocked-banner" id="webframeBlockedBanner">
+              <div class="spotify-fallback-box" style="border-color:rgba(56,189,248,0.45);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <strong style="font-size:15px; color:#38bdf8;" id="webframeBannerTitle">El sitio bloquea o demora su carga interna</strong>
+                  <button class="btn" type="button" style="padding:4px 10px; color:#ffffff;" onclick="openPage('apps')">Menú</button>
+                </div>
+                <p style="margin:0; font-size:12px; line-height:1.45; color:#cbd5e1;" id="webframeBannerDesc">
+                  Algunos sitios (como YouTube, Netflix, WhatsApp o dominios con cabecera X-Frame-Options) impiden cargarse dentro de un marco en la misma página.
+                </p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn primary" type="button" onclick="reloadWebframeApp()">Reintentar aquí</button>
+                  <button class="btn" type="button" style="color:#ffffff;" onclick="openPage('apps')">Volver al menú</button>
+                </div>
+              </div>
+            </div>
+            <iframe
+              id="webframeIframe"
+              class="webframe-iframe"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; geolocation"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
       <!-- ===================== VISTAS TELÉFONO, BT, RADIO, AUDIO, AJUSTES ===================== -->
       <section class="view-page" id="page-phone">
         <div class="card">
@@ -2200,11 +2984,21 @@
           </div>
           <div class="row-line"><span>Estado Bluetooth</span><span id="settingsBtName" style="color:var(--muted);">Sin vincular</span></div>
           <div class="row-line"><span>Batería del equipo</span><span id="settingsBatVal" style="color:var(--muted);">Consultando...</span></div>
+
+          <div style="margin-top:8px; padding-top:10px; border-top:1px solid var(--border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:700; font-size:15px;">Aplicaciones</div>
+                <div style="font-size:12px; color:var(--muted);">Selecciona una aplicación para cambiar su ícono, editar la URL a dónde se moverá o mostrar/ocultar</div>
+              </div>
+            </div>
+            <div id="settingsAppsToggleList"></div>
+          </div>
         </div>
       </section>
     </main>
 
-    <!-- Barra lateral derecha fija de 74px (sin hora ni batería arriba) -->
+    <!-- Barra lateral derecha fija de 74px -->
     <aside class="right-rail">
       <div class="rail-mid">
         <button class="circle-ctrl" type="button" onclick="openPage('phone')" title="Teléfono">
@@ -2233,7 +3027,6 @@
         </button>
       </div>
 
-      <!-- Botón de cuadrícula de aplicaciones abajo -->
       <button class="grid-btn" type="button" onclick="openPage('apps')" title="Aplicaciones">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
           <rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/>
@@ -2244,7 +3037,144 @@
     </aside>
   </div>
 
-  <!-- Contenedor único #mapHost movido entre #splitMapAnchor y #fullMapAnchor -->
+  <!-- Modal para personalizar ícono y URL de la aplicación seleccionada -->
+  <div class="modal-bg" id="appCustomizeModal" onclick="if(event.target===this) closeAppCustomizeModal()">
+    <div class="modal-box" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="margin:0; font-size:17px;" id="appCustTitle">Configurar aplicación</h3>
+          <div style="font-size:11px; color:#9eb3c8;" id="appCustSubtitle">Cambia el ícono o la URL a dónde se moverá en la misma app</div>
+        </div>
+        <button class="np-btn" type="button" style="font-size:18px;" onclick="closeAppCustomizeModal()">✕</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; padding:10px; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);">
+        <div id="appCustPreviewBox" style="width:54px; height:54px; border-radius:14px; background:rgba(9,22,39,0.9); border:1.5px solid rgba(255,255,255,0.28); display:grid; place-items:center; overflow:hidden; font-size:24px; color:#5ce1ff; flex-shrink:0;"></div>
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:13px; font-weight:700;" id="appCustNameDisplay">App</div>
+          <div style="font-size:11px; color:#9eb3c8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="appCustCurrentUrlDisplay">Ruta interna</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Cambiar ícono (elegir símbolo o subir imagen)</div>
+        <div class="preset-icon-grid" id="appCustPresetIcons"></div>
+        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <label class="btn" style="padding:6px 11px; font-size:12px; cursor:pointer; color:#ffffff;">
+            📷 Subir imagen de ícono
+            <input type="file" id="appCustImageFile" accept="image/*" hidden onchange="handleAppIconFileSelected(event)" />
+          </label>
+          <button class="btn" type="button" style="padding:6px 11px; font-size:12px; color:#ffffff;" onclick="resetSelectedAppIcon()">Restablecer ícono</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="appCustUrlInput" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">URL a dónde se moverá dentro de la misma web app</label>
+        <input
+          id="appCustUrlInput"
+          class="nav-input"
+          type="url"
+          placeholder="https://... (deja vacío para usar su vista/destino original)"
+        />
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px;">
+          <span style="font-size:11px; color:#9eb3c8;">Se abrirá en el visor interno de esta misma web app.</span>
+          <button class="btn" type="button" style="padding:4px 9px; font-size:11px; color:#ffffff;" onclick="resetSelectedAppUrl()">Restablecer URL</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
+        <button class="btn" type="button" style="color:#ffffff;" onclick="closeAppCustomizeModal()">Cancelar</button>
+        <button class="btn primary" type="button" onclick="saveAppCustomization()">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cortina Ajustes Rápidos -->
+  <div class="qs-backdrop" id="qsBackdrop" onclick="if(event.target===this) closeQuickSettings()">
+    <div class="qs-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:15px;">Ajustes Rápidos</strong>
+        <button class="btn" type="button" style="padding:4px 10px; color:#ffffff;" onclick="closeQuickSettings()">✕</button>
+      </div>
+
+      <div class="qs-brightness-row">
+        <span style="font-size:15px;">☀️</span>
+        <input type="range" id="qsBrightnessRange" min="35" max="100" value="100" oninput="setUiBrightness(this.value)" />
+        <span id="qsBrightnessLabel" style="font-size:12px; font-weight:700; min-width:38px; text-align:right;">100%</span>
+      </div>
+
+      <div class="qs-pills-grid">
+        <button class="qs-pill-btn" type="button" id="qsThemeBtn" onclick="toggleLightDarkMode()">
+          <span id="qsThemeIcon" style="font-size:18px;">🌙</span>
+          <div>
+            <div style="font-size:12px; font-weight:700;" id="qsThemeTitle">Modo Oscuro</div>
+            <div style="font-size:10px; opacity:0.8;" id="qsThemeSub">Cambiar a Claro</div>
+          </div>
+        </button>
+
+        <button class="qs-pill-btn" type="button" id="qsNightLightBtn" onclick="toggleNightLight()">
+          <span style="font-size:18px;">🌛</span>
+          <div>
+            <div style="font-size:12px; font-weight:700;">Luz Nocturna</div>
+            <div style="font-size:10px; opacity:0.8;" id="qsNightLightSub">Desactivada</div>
+          </div>
+        </button>
+
+        <button class="qs-pill-btn" type="button" id="qsBtBtn" onclick="connectBluetoothDevice()">
+          <span style="font-size:18px;">📶</span>
+          <div>
+            <div style="font-size:12px; font-weight:700;">Bluetooth</div>
+            <div style="font-size:10px; opacity:0.8;" id="qsBtSub">Solicitar permiso</div>
+          </div>
+        </button>
+
+        <button class="qs-pill-btn" type="button" id="qsRotateBtn" onclick="toggleScreenRotation()">
+          <span style="font-size:18px;">🔄</span>
+          <div>
+            <div style="font-size:12px; font-weight:700;">Rotar Pantalla</div>
+            <div style="font-size:10px; opacity:0.8;" id="qsRotateSub">Normal</div>
+          </div>
+        </button>
+
+        <button class="qs-pill-btn" type="button" id="qsNetBtn" onclick="toggleOfflineMode()">
+          <span style="font-size:18px;">✈️</span>
+          <div>
+            <div style="font-size:12px; font-weight:700;" id="qsNetTitle">Modo Red</div>
+            <div style="font-size:10px; opacity:0.8;" id="qsNetSub">En línea</div>
+          </div>
+        </button>
+
+        <button class="qs-pill-btn" type="button" onclick="closeQuickSettings(); openRecentsDrawer();">
+          <span style="font-size:18px;">🗂️</span>
+          <div>
+            <div style="font-size:12px; font-weight:700;">Tareas</div>
+            <div style="font-size:10px; opacity:0.8;">Ver abiertas</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multitarea / Limpiador de Tareas -->
+  <div class="recents-backdrop" id="recentsBackdrop" onclick="if(event.target===this) closeRecentsDrawer()">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h3 style="margin:0; font-size:17px; font-weight:700;">Aplicaciones recientes</h3>
+        <div style="font-size:12px; color:var(--muted);">Toca una tarjeta para abrirla o deslízala hacia arriba para cerrarla</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn danger" type="button" onclick="clearRecentTasks()">Borrar todo</button>
+        <button class="btn" type="button" style="color:#ffffff;" onclick="closeRecentsDrawer()">✕</button>
+      </div>
+    </div>
+
+    <div class="recents-carousel" id="recentsCarousel"></div>
+
+    <div style="text-align:center;">
+      <button class="btn" type="button" style="color:#ffffff;" onclick="closeRecentsDrawer(); openPage('apps');">Ir al menú de aplicaciones</button>
+    </div>
+  </div>
+
   <div id="mapHost" style="display:none;">
     <div id="realMap"></div>
   </div>
@@ -2402,32 +3332,11 @@
     </div>
   </div>
 
-  <!-- Modal de aviso personalizado (sin alert) -->
-  <div class="modal-bg" id="noticeModal" onclick="if(event.target===this) closeNoticeModal()">
-    <div class="modal-box" style="max-width:360px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong id="noticeTitle" style="font-size:15px;">Aviso</strong>
-        <button class="np-btn" type="button" style="font-size:16px;" onclick="closeNoticeModal()">✕</button>
-      </div>
-      <p id="noticeMsg" style="margin:0; font-size:13px; color:#cbd5e1; line-height:1.45;"></p>
-      <button class="btn primary" type="button" style="align-self:flex-end;" onclick="closeNoticeModal()">Entendido</button>
-    </div>
-  </div>
-
   <audio id="audEl"></audio>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    /* ===================== AVISOS, PANTALLA COMPLETA, HORA Y BATERÍA ===================== */
-    function showNotice(title, msg) {
-      document.getElementById('noticeTitle').textContent = title || 'Aviso';
-      document.getElementById('noticeMsg').textContent = msg || '';
-      document.getElementById('noticeModal').classList.add('open');
-    }
-    function closeNoticeModal() {
-      document.getElementById('noticeModal').classList.remove('open');
-    }
-
+    /* ===================== PANTALLA COMPLETA, HORA Y BATERÍA ===================== */
     function requestImmediateFullscreen() {
       try {
         if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
@@ -2487,11 +3396,14 @@
       document.getElementById('settingsBtName').textContent = name;
       document.getElementById('btMusicState').textContent = `Vinculado con: ${name}`;
       document.getElementById('mBtIcon').classList.add('visible');
+      const qsBtSub = document.getElementById('qsBtSub');
+      const qsBtBtn = document.getElementById('qsBtBtn');
+      if (qsBtSub) qsBtSub.textContent = name;
+      if (qsBtBtn) qsBtBtn.classList.add('active');
     }
 
     async function connectBluetoothDevice() {
       if (!('bluetooth' in navigator)) {
-        showNotice('Bluetooth', 'Este navegador no soporta Web Bluetooth. Usa Chrome o Edge.');
         return;
       }
       try {
@@ -2506,6 +3418,639 @@
         }
       }
     }
+
+    /* ===================== VISOR WEB EN LA MISMA WEB APP (SIN ABRIR OTRA VENTANA) ===================== */
+    const EXTERNAL_APPS_CONFIG = {
+      deezer: { name: 'Deezer', webUrl: 'https://www.deezer.com/' },
+      youtube: { name: 'YouTube', webUrl: 'https://www.youtube.com/embed' },
+      ytmusic: { name: 'YouTube Music', webUrl: 'https://music.youtube.com/' },
+      netflix: { name: 'Netflix', webUrl: 'https://www.netflix.com/' },
+      whatsapp: { name: 'WhatsApp', webUrl: 'https://web.whatsapp.com/' }
+    };
+
+    let webframeWatchTimer = null;
+    let activeWebframeUrl = '';
+
+    function openInSameWebApp(targetUrl, appLabel = 'Aplicación web') {
+      const trimmed = (targetUrl || '').trim();
+      if (!trimmed) return;
+      const normalized = /^https?:\/\//i.test(trimmed) || /^[a-z0-9+.-]+:/i.test(trimmed)
+        ? trimmed
+        : `https://${trimmed}`;
+
+      activeWebframeUrl = normalized;
+      document.getElementById('webframeAppTitle').textContent = appLabel;
+      document.getElementById('webframeCurrentUrl').textContent = normalized;
+      document.getElementById('webframeBannerTitle').textContent = `${appLabel} · No se pudo mostrar dentro de la web app`;
+      document.getElementById('webframeBannerDesc').textContent =
+        `El servidor de "${appLabel}" o el navegador impide cargarlo dentro de un marco embebido en la misma ventana (X-Frame-Options / CSP).`;
+
+      const banner = document.getElementById('webframeBlockedBanner');
+      const iframe = document.getElementById('webframeIframe');
+      if (banner) banner.classList.remove('visible');
+
+      openPage('webframe');
+
+      if (iframe) {
+        iframe.src = 'about:blank';
+        requestAnimationFrame(() => {
+          iframe.src = normalized;
+        });
+      }
+
+      clearTimeout(webframeWatchTimer);
+      webframeWatchTimer = setTimeout(() => {
+        try {
+          const doc = iframe?.contentDocument;
+          if (!doc || !doc.body || doc.body.innerHTML.trim() === '') {
+            banner?.classList.add('visible');
+          }
+        } catch {
+          // Si es cross-origin y no lanza error, el marco cargó o está en proceso
+        }
+      }, 4500);
+    }
+
+    function reloadWebframeApp() {
+      if (!activeWebframeUrl) return;
+      openInSameWebApp(activeWebframeUrl, document.getElementById('webframeAppTitle')?.textContent || 'Aplicación web');
+    }
+
+    document.getElementById('webframeIframe')?.addEventListener('load', () => {
+      clearTimeout(webframeWatchTimer);
+      const iframe = document.getElementById('webframeIframe');
+      const banner = document.getElementById('webframeBlockedBanner');
+      if (!iframe || iframe.src === 'about:blank') return;
+      try {
+        const doc = iframe.contentDocument;
+        if (doc && (!doc.body || doc.body.innerHTML.trim() === '')) {
+          banner?.classList.add('visible');
+        } else {
+          banner?.classList.remove('visible');
+        }
+      } catch {
+        banner?.classList.remove('visible');
+      }
+    });
+
+    document.getElementById('webframeIframe')?.addEventListener('error', () => {
+      clearTimeout(webframeWatchTimer);
+      document.getElementById('webframeBlockedBanner')?.classList.add('visible');
+    });
+
+    function launchExternalApp(appKey) {
+      const cfg = EXTERNAL_APPS_CONFIG[appKey];
+      if (!cfg) return;
+      recordRecentTask(`ext:${appKey}`, cfg.name);
+
+      const customUrl = (appCustomizations[appKey]?.customUrl || '').trim();
+      openInSameWebApp(customUrl || cfg.webUrl, cfg.name);
+    }
+
+    /* ===================== GESTOR DE APLICACIONES (OCULTAR, ÍCONO Y URL EN AJUSTES) ===================== */
+    const ALL_MENU_APPS = [
+      { id: 'home', label: 'Navegar' },
+      { id: 'maps', label: 'Mapas' },
+      { id: 'video', label: 'Video' },
+      { id: 'phone', label: 'Teléfono' },
+      { id: 'settings', label: 'Ajustes' },
+      { id: 'btmusic', label: 'Música Bluetooth' },
+      { id: 'radio', label: 'Radio' },
+      { id: 'music', label: 'Música' },
+      { id: 'calendar', label: 'Calendario' },
+      { id: 'audio', label: 'Audio' },
+      { id: 'spotify', label: 'Spotify' },
+      { id: 'gmaps', label: 'Google Maps' },
+      { id: 'deezer', label: 'Deezer' },
+      { id: 'youtube', label: 'YouTube' },
+      { id: 'ytmusic', label: 'YT Music' },
+      { id: 'netflix', label: 'Netflix' },
+      { id: 'whatsapp', label: 'WhatsApp' }
+    ];
+
+    const PRESET_ICONS = ['🚀', '🎵', '🗺️', '📺', '📞', '⚙️', '📻', '📅', '💬', '🎮', '⚡', '🌐'];
+    const APP_CUSTOM_STORAGE_KEY = 'tablero_app_customizations_v1';
+
+    function loadHiddenApps() {
+      try {
+        const arr = JSON.parse(localStorage.getItem('tablero_hidden_apps_v1') || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function loadAppCustomizations() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(APP_CUSTOM_STORAGE_KEY) || '{}');
+        return obj && typeof obj === 'object' ? obj : {};
+      } catch {
+        return {};
+      }
+    }
+
+    let hiddenAppsSet = new Set(loadHiddenApps());
+    let appCustomizations = loadAppCustomizations();
+    const originalTileIconHTML = new Map();
+
+    function captureOriginalTileIcons() {
+      document.querySelectorAll('#page-apps .tile-btn[data-app-id] .sq-icon').forEach((sq) => {
+        const btn = sq.closest('.tile-btn[data-app-id]');
+        if (btn) {
+          originalTileIconHTML.set(btn.getAttribute('data-app-id'), sq.innerHTML);
+        }
+      });
+    }
+    captureOriginalTileIcons();
+
+    function saveHiddenApps() {
+      try {
+        localStorage.setItem('tablero_hidden_apps_v1', JSON.stringify(Array.from(hiddenAppsSet)));
+      } catch {}
+    }
+
+    function saveAppCustomizations() {
+      try {
+        localStorage.setItem(APP_CUSTOM_STORAGE_KEY, JSON.stringify(appCustomizations));
+      } catch {}
+    }
+
+    function applyAppCustomizationsToMenu() {
+      document.querySelectorAll('#page-apps .tile-btn[data-app-id]').forEach((btn) => {
+        const id = btn.getAttribute('data-app-id');
+        const sq = btn.querySelector('.sq-icon');
+        if (!sq) return;
+        const cfg = appCustomizations[id] || {};
+        if (cfg.customIconType === 'image' && cfg.customIconValue) {
+          sq.innerHTML = `<img src="${cfg.customIconValue}" class="custom-app-icon-img" alt="" />`;
+        } else if (cfg.customIconType === 'emoji' && cfg.customIconValue) {
+          sq.innerHTML = `<span style="font-size:30px; line-height:1;">${cfg.customIconValue}</span>`;
+        } else if (originalTileIconHTML.has(id)) {
+          sq.innerHTML = originalTileIconHTML.get(id);
+        }
+      });
+    }
+
+    function applyMenuVisibility() {
+      document.querySelectorAll('#page-apps .tile-btn[data-app-id]').forEach((btn) => {
+        const id = btn.getAttribute('data-app-id');
+        if (id === 'settings') {
+          btn.style.display = 'flex';
+        } else {
+          btn.style.display = hiddenAppsSet.has(id) ? 'none' : 'flex';
+        }
+      });
+    }
+
+    function handleAppTileClick(appId) {
+      const customUrl = (appCustomizations[appId]?.customUrl || '').trim();
+      if (customUrl) {
+        const appObj = ALL_MENU_APPS.find(a => a.id === appId);
+        recordRecentTask(`url:${appId}`, appObj?.label || appId);
+        openInSameWebApp(customUrl, appObj?.label || appId);
+        return;
+      }
+
+      if (EXTERNAL_APPS_CONFIG[appId]) {
+        launchExternalApp(appId);
+        return;
+      }
+
+      openPage(appId);
+    }
+
+    let editingAppId = null;
+    let draftIconType = null;
+    let draftIconValue = null;
+
+    function renderMiniIconInto(containerEl, appId, iconType, iconValue) {
+      if (!containerEl) return;
+      if (iconType === 'image' && iconValue) {
+        containerEl.innerHTML = `<img src="${iconValue}" alt="" />`;
+      } else if (iconType === 'emoji' && iconValue) {
+        containerEl.innerHTML = `<span>${iconValue}</span>`;
+      } else if (originalTileIconHTML.has(appId)) {
+        containerEl.innerHTML = originalTileIconHTML.get(appId);
+        const svg = containerEl.querySelector('svg');
+        if (svg) {
+          svg.style.width = '20px';
+          svg.style.height = '20px';
+        }
+      } else {
+        containerEl.innerHTML = '<span>📱</span>';
+      }
+    }
+
+    function openAppCustomizeModal(appId) {
+      const appObj = ALL_MENU_APPS.find(a => a.id === appId);
+      if (!appObj) return;
+      editingAppId = appId;
+      const existing = appCustomizations[appId] || {};
+      draftIconType = existing.customIconType || null;
+      draftIconValue = existing.customIconValue || null;
+
+      document.getElementById('appCustTitle').textContent = `Ajustes · ${appObj.label}`;
+      document.getElementById('appCustNameDisplay').textContent = appObj.label;
+      document.getElementById('appCustUrlInput').value = existing.customUrl || '';
+      document.getElementById('appCustImageFile').value = '';
+
+      const defaultHint = EXTERNAL_APPS_CONFIG[appId]
+        ? `Por defecto: ${EXTERNAL_APPS_CONFIG[appId].webUrl}`
+        : `Por defecto: Vista interna (${appId})`;
+      document.getElementById('appCustCurrentUrlDisplay').textContent =
+        (existing.customUrl && existing.customUrl.trim())
+          ? `URL activa: ${existing.customUrl.trim()}`
+          : defaultHint;
+
+      updateCustomizerPreview();
+      renderPresetIconButtons();
+      document.getElementById('appCustomizeModal').classList.add('open');
+    }
+
+    function closeAppCustomizeModal() {
+      editingAppId = null;
+      document.getElementById('appCustomizeModal').classList.remove('open');
+    }
+
+    function updateCustomizerPreview() {
+      const box = document.getElementById('appCustPreviewBox');
+      renderMiniIconInto(box, editingAppId, draftIconType, draftIconValue);
+      const svg = box?.querySelector('svg');
+      if (svg) {
+        svg.style.width = '30px';
+        svg.style.height = '30px';
+      }
+    }
+
+    function renderPresetIconButtons() {
+      const grid = document.getElementById('appCustPresetIcons');
+      if (!grid) return;
+      grid.innerHTML = '';
+      PRESET_ICONS.forEach((em) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-icon-btn' + (draftIconType === 'emoji' && draftIconValue === em ? ' selected' : '');
+        btn.textContent = em;
+        btn.onclick = () => {
+          draftIconType = 'emoji';
+          draftIconValue = em;
+          updateCustomizerPreview();
+          renderPresetIconButtons();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleAppIconFileSelected(ev) {
+      const file = ev.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          draftIconType = 'image';
+          draftIconValue = reader.result;
+          updateCustomizerPreview();
+          renderPresetIconButtons();
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetSelectedAppIcon() {
+      draftIconType = null;
+      draftIconValue = null;
+      document.getElementById('appCustImageFile').value = '';
+      updateCustomizerPreview();
+      renderPresetIconButtons();
+    }
+
+    function resetSelectedAppUrl() {
+      document.getElementById('appCustUrlInput').value = '';
+    }
+
+    function saveAppCustomization() {
+      if (!editingAppId) return;
+      const urlVal = (document.getElementById('appCustUrlInput').value || '').trim();
+      const nextEntry = {};
+      if (draftIconType && draftIconValue) {
+        nextEntry.customIconType = draftIconType;
+        nextEntry.customIconValue = draftIconValue;
+      }
+      if (urlVal) {
+        nextEntry.customUrl = urlVal;
+      }
+
+      if (Object.keys(nextEntry).length) {
+        appCustomizations[editingAppId] = nextEntry;
+      } else {
+        delete appCustomizations[editingAppId];
+      }
+
+      saveAppCustomizations();
+      applyAppCustomizationsToMenu();
+      renderSettingsAppsManager();
+      closeAppCustomizeModal();
+    }
+
+    function renderSettingsAppsManager() {
+      const box = document.getElementById('settingsAppsToggleList');
+      if (!box) return;
+      box.innerHTML = '';
+
+      ALL_MENU_APPS.forEach((app) => {
+        const cfg = appCustomizations[app.id] || {};
+        const row = document.createElement('div');
+        row.className = 'app-manager-row';
+        row.onclick = () => openAppCustomizeModal(app.id);
+
+        const leftGroup = document.createElement('div');
+        leftGroup.style.cssText = 'display:flex; align-items:center; gap:10px; min-width:0; flex:1;';
+
+        const miniIcon = document.createElement('div');
+        miniIcon.className = 'app-manager-mini-icon';
+        renderMiniIconInto(miniIcon, app.id, cfg.customIconType, cfg.customIconValue);
+
+        const infoCol = document.createElement('div');
+        infoCol.style.cssText = 'min-width:0; flex:1;';
+
+        const titleEl = document.createElement('div');
+        titleEl.style.cssText = 'font-weight:700; font-size:14px; display:flex; align-items:center; gap:6px;';
+        titleEl.textContent = app.label;
+
+        const subEl = document.createElement('div');
+        subEl.style.cssText = 'font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;';
+        const urlPart = (cfg.customUrl && cfg.customUrl.trim())
+          ? `URL: ${cfg.customUrl.trim()}`
+          : 'Toca para cambiar ícono o URL';
+        const iconPart = cfg.customIconType ? ' · Ícono personalizado' : '';
+        subEl.textContent = `${urlPart}${iconPart}`;
+
+        infoCol.append(titleEl, subEl);
+        leftGroup.append(miniIcon, infoCol);
+
+        const rightGroup = document.createElement('div');
+        rightGroup.style.cssText = 'display:flex; align-items:center; gap:8px; flex-shrink:0;';
+        rightGroup.onclick = (ev) => ev.stopPropagation();
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn';
+        editBtn.style.cssText = 'padding:4px 9px; font-size:11px;';
+        editBtn.textContent = 'Ícono / URL';
+        editBtn.onclick = () => openAppCustomizeModal(app.id);
+
+        const sw = document.createElement('label');
+        sw.className = 'app-toggle-switch';
+
+        const inp = document.createElement('input');
+        inp.type = 'checkbox';
+        inp.checked = !hiddenAppsSet.has(app.id);
+        if (app.id === 'settings') inp.disabled = true;
+
+        inp.onchange = () => {
+          if (inp.checked) hiddenAppsSet.delete(app.id);
+          else hiddenAppsSet.add(app.id);
+          saveHiddenApps();
+          applyMenuVisibility();
+        };
+
+        const sl = document.createElement('span');
+        sl.className = 'app-toggle-slider';
+
+        sw.append(inp, sl);
+        rightGroup.append(editBtn, sw);
+        row.append(leftGroup, rightGroup);
+        box.appendChild(row);
+      });
+    }
+
+    /* ===================== AJUSTES RÁPIDOS ===================== */
+    let uiBrightness = 100;
+    let isLightTheme = false;
+    let isNightLightOn = false;
+    let isRotated90 = false;
+    let isOfflineForced = false;
+
+    function openQuickSettings() {
+      document.getElementById('qsBackdrop').classList.add('open');
+    }
+
+    function closeQuickSettings() {
+      document.getElementById('qsBackdrop').classList.remove('open');
+    }
+
+    function setUiBrightness(val) {
+      uiBrightness = Math.max(35, Math.min(100, parseInt(val, 10) || 100));
+      document.documentElement.style.setProperty('--ui-brightness', (uiBrightness / 100).toFixed(2));
+      document.getElementById('qsBrightnessRange').value = uiBrightness;
+      document.getElementById('qsBrightnessLabel').textContent = `${uiBrightness}%`;
+    }
+
+    function toggleLightDarkMode() {
+      isLightTheme = !isLightTheme;
+      document.body.classList.toggle('light-mode', isLightTheme);
+      const btn = document.getElementById('qsThemeBtn');
+      const icon = document.getElementById('qsThemeIcon');
+      const title = document.getElementById('qsThemeTitle');
+      const sub = document.getElementById('qsThemeSub');
+      if (isLightTheme) {
+        btn.classList.add('active');
+        icon.textContent = '☀️';
+        title.textContent = 'Modo Claro';
+        sub.textContent = 'Cambiar a Oscuro';
+      } else {
+        btn.classList.remove('active');
+        icon.textContent = '🌙';
+        title.textContent = 'Modo Oscuro';
+        sub.textContent = 'Cambiar a Claro';
+      }
+    }
+
+    function toggleNightLight() {
+      isNightLightOn = !isNightLightOn;
+      document.getElementById('nightLightOverlay').classList.toggle('active', isNightLightOn);
+      document.getElementById('qsNightLightBtn').classList.toggle('active', isNightLightOn);
+      document.getElementById('qsNightLightSub').textContent = isNightLightOn ? 'Activada (filtro cálido)' : 'Desactivada';
+    }
+
+    function toggleScreenRotation() {
+      isRotated90 = !isRotated90;
+      document.getElementById('fullStage').classList.toggle('rotated-90', isRotated90);
+      document.getElementById('qsRotateBtn').classList.toggle('active', isRotated90);
+      document.getElementById('qsRotateSub').textContent = isRotated90 ? 'Rotada 90°' : 'Normal';
+      if (mapInstance) {
+        setTimeout(() => mapInstance.invalidateSize(), 280);
+      }
+    }
+
+    function syncNetworkStatusUI() {
+      const online = navigator.onLine && !isOfflineForced;
+      const btn = document.getElementById('qsNetBtn');
+      const title = document.getElementById('qsNetTitle');
+      const sub = document.getElementById('qsNetSub');
+      if (!btn || !title || !sub) return;
+      if (isOfflineForced) {
+        btn.classList.add('active');
+        title.textContent = 'Modo Avión';
+        sub.textContent = 'Sin conexión (tablero)';
+      } else {
+        btn.classList.remove('active');
+        title.textContent = 'Estado de Red';
+        sub.textContent = online ? 'Conexión activa' : 'Sin internet';
+      }
+    }
+
+    function toggleOfflineMode() {
+      isOfflineForced = !isOfflineForced;
+      syncNetworkStatusUI();
+    }
+
+    window.addEventListener('online', syncNetworkStatusUI);
+    window.addEventListener('offline', syncNetworkStatusUI);
+
+    /* ===================== MULTITAREA / LIMPIADOR DE TAREAS ===================== */
+    const PAGE_LABELS = {
+      home: 'Navegar (Split)',
+      apps: 'Menú Principal',
+      maps: 'Mapas',
+      gmaps: 'Google Maps',
+      webframe: 'Visor Web',
+      video: 'Video',
+      phone: 'Teléfono',
+      settings: 'Ajustes',
+      btmusic: 'Música Bluetooth',
+      radio: 'Radio',
+      music: 'Música',
+      spotify: 'Spotify',
+      calendar: 'Calendario',
+      audio: 'Audio'
+    };
+
+    let recentTasks = [
+      { id: 'page:home', title: 'Navegar (Split)' },
+      { id: 'page:maps', title: 'Google Maps' },
+      { id: 'page:music', title: 'Música' }
+    ];
+
+    function recordRecentTask(id, title) {
+      recentTasks = [
+        { id, title },
+        ...recentTasks.filter(t => t.id !== id)
+      ].slice(0, 8);
+    }
+
+    function removeRecentTask(id) {
+      recentTasks = recentTasks.filter(t => t.id !== id);
+      renderRecentsCarousel();
+    }
+
+    function clearRecentTasks() {
+      recentTasks = [];
+      renderRecentsCarousel();
+    }
+
+    function openRecentsDrawer() {
+      renderRecentsCarousel();
+      document.getElementById('recentsBackdrop').classList.add('open');
+    }
+
+    function closeRecentsDrawer() {
+      document.getElementById('recentsBackdrop').classList.remove('open');
+    }
+
+    function renderRecentsCarousel() {
+      const box = document.getElementById('recentsCarousel');
+      if (!box) return;
+      box.innerHTML = '';
+
+      if (!recentTasks.length) {
+        box.innerHTML = '<div style="margin:auto; font-size:14px; color:var(--muted);">No hay tareas abiertas.</div>';
+        return;
+      }
+
+      recentTasks.forEach((task) => {
+        const card = document.createElement('div');
+        card.className = 'recent-task-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:14px;">${task.title}</strong>
+            <button class="btn" type="button" style="padding:2px 8px; font-size:11px; color:#ffffff;" onclick="event.stopPropagation(); removeRecentTask('${task.id}')">✕</button>
+          </div>
+          <div style="font-size:12px; color:var(--muted);">Toca para abrir · Desliza ↑ para cerrar</div>
+        `;
+
+        let startY = 0;
+        card.addEventListener('touchstart', (ev) => {
+          if (ev.touches.length === 1) startY = ev.touches[0].clientY;
+        }, { passive: true });
+        card.addEventListener('touchmove', (ev) => {
+          if (ev.touches.length === 1) {
+            const dy = ev.touches[0].clientY - startY;
+            if (dy < 0) card.style.transform = `translateY(${Math.max(-140, dy)}px)`;
+          }
+        }, { passive: true });
+        card.addEventListener('touchend', (ev) => {
+          const endY = ev.changedTouches[0]?.clientY || startY;
+          if (endY - startY < -65) {
+            removeRecentTask(task.id);
+          } else {
+            card.style.transform = '';
+          }
+        }, { passive: true });
+
+        card.onclick = () => {
+          closeRecentsDrawer();
+          if (task.id.startsWith('page:')) {
+            openPage(task.id.replace('page:', ''));
+          } else if (task.id.startsWith('ext:')) {
+            launchExternalApp(task.id.replace('ext:', ''));
+          } else if (task.id.startsWith('url:')) {
+            handleAppTileClick(task.id.replace('url:', ''));
+          }
+        };
+
+        box.appendChild(card);
+      });
+    }
+
+    /* ===================== GESTOS TÁCTILES ===================== */
+    let twoFingerStartY = null;
+    let twoFingerMode = null;
+
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        const avgY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        if (avgY < vh * 0.35) {
+          twoFingerStartY = avgY;
+          twoFingerMode = 'down';
+        } else if (avgY > vh * 0.65) {
+          twoFingerStartY = avgY;
+          twoFingerMode = 'up';
+        }
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && twoFingerStartY !== null && twoFingerMode) {
+        const avgY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        const dy = avgY - twoFingerStartY;
+        if (twoFingerMode === 'down' && dy > 70) {
+          twoFingerStartY = null;
+          twoFingerMode = null;
+          openQuickSettings();
+        } else if (twoFingerMode === 'up' && dy < -70) {
+          twoFingerStartY = null;
+          twoFingerMode = null;
+          openRecentsDrawer();
+        }
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchend', () => {
+      twoFingerStartY = null;
+      twoFingerMode = null;
+    }, { passive: true });
 
     /* ===================== VOLUMEN FLOTANTE MULTIMEDIA ===================== */
     let vol = 75, muted = false, vTimer = null;
@@ -2532,6 +4077,9 @@
     function toggleMute() { muted = !muted; applyVol(); showVol(); }
 
     /* ===================== NAVEGACIÓN ENTRE VISTAS Y MONTAJE ÚNICO DE #mapHost ===================== */
+    let currentAppPage = 'apps';
+    let currentMenuPageNum = 1;
+
     function mountSharedMap(targetView) {
       const host = document.getElementById('mapHost');
       const splitAnchor = document.getElementById('splitMapAnchor');
@@ -2554,9 +4102,14 @@
     }
 
     function openPage(name) {
+      currentAppPage = name;
       document.querySelectorAll('.view-page').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + name)?.classList.add('active');
-      document.getElementById('globalTopBar').style.display = name === 'music' ? 'none' : 'flex';
+      document.getElementById('globalTopBar').style.display = (name === 'music' || name === 'spotify' || name === 'gmaps' || name === 'webframe') ? 'none' : 'flex';
+
+      if (name !== 'apps') {
+        recordRecentTask(`page:${name}`, PAGE_LABELS[name] || name);
+      }
 
       if (name === 'home') {
         mountSharedMap('home');
@@ -2571,20 +4124,78 @@
         renderCalendar();
       } else if (name === 'music') {
         renderMusicAll();
+      } else if (name === 'spotify') {
+        checkSpotifyEmbedStatus();
+      } else if (name === 'gmaps') {
+        initGmapsEmbed();
+      } else if (name === 'settings') {
+        renderSettingsAppsManager();
       }
     }
 
     function setPageDot(n) {
-      document.getElementById('gridP1').style.display = n === 1 ? 'grid' : 'none';
-      document.getElementById('gridP2').style.display = n === 2 ? 'grid' : 'none';
-      document.getElementById('d1').classList.toggle('active', n === 1);
-      document.getElementById('d2').classList.toggle('active', n === 2);
+      currentMenuPageNum = n === 2 ? 2 : 1;
+      document.getElementById('gridP1').style.display = currentMenuPageNum === 1 ? 'grid' : 'none';
+      document.getElementById('gridP2').style.display = currentMenuPageNum === 2 ? 'grid' : 'none';
+      document.getElementById('d1').classList.toggle('active', currentMenuPageNum === 1);
+      document.getElementById('d2').classList.toggle('active', currentMenuPageNum === 2);
     }
 
-    /* ===================== MAPA LEAFLET, GPS AUTOMÁTICO, PIN Y RUTAS ALTERNATIVAS ===================== */
+    function attachMenuSwipeGestures() {
+      const container = document.querySelector('#page-apps .card');
+      if (!container) return;
+      let startX = 0;
+      let startY = 0;
+      let active = false;
+
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          active = true;
+        }
+      }, { passive: true });
+
+      container.addEventListener('touchend', (e) => {
+        if (!active) return;
+        active = false;
+        const endX = e.changedTouches[0]?.clientX ?? startX;
+        const endY = e.changedTouches[0]?.clientY ?? startY;
+        const dx = endX - startX;
+        const dy = endY - startY;
+        if (!isDraggingAppIcon && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0 && currentMenuPageNum === 1) setPageDot(2);
+          else if (dx > 0 && currentMenuPageNum === 2) setPageDot(1);
+        }
+      }, { passive: true });
+    }
+
+    /* ===================== MAPA LEAFLET, GOOGLE MAPS EN LA MISMA APP, GPS, PIN Y RUTAS ===================== */
     let mapInstance = null, baseTileLayer = null, currentMapLayerMode = 'normal', userMarker = null, destMarker = null, routeLine = null, altRouteLine = null;
     let userCoords = null, currentCarHeading = 0, selectedDestCoords = null, routeSteps = [], allRouteOptions = [], selectedRouteIdx = 0;
     let activePendingTrip = null, tripActive = false, pinPlacementEnabled = true, autocompleteTimer = null, reverseGeoSeq = 0;
+
+    function openGoogleMapsExternal() {
+      const destInputVal = (document.getElementById('destInput')?.value || document.getElementById('homeDestInput')?.value || '').trim();
+      let q = 'Guasave,Sinaloa';
+
+      if (selectedDestCoords && typeof selectedDestCoords.lat === 'number' && typeof selectedDestCoords.lon === 'number') {
+        q = `${selectedDestCoords.lat},${selectedDestCoords.lon}`;
+      } else if (destInputVal) {
+        q = destInputVal;
+      } else if (Array.isArray(userCoords) && userCoords.length === 2) {
+        q = `${userCoords[0]},${userCoords[1]}`;
+      }
+
+      const gInput = document.getElementById('inputDestinoGmaps');
+      if (gInput && destInputVal) gInput.value = destInputVal;
+      const iframe = document.getElementById('visorMapaGmaps');
+      if (iframe) {
+        gmapsInitialized = true;
+        iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      }
+      openPage('gmaps');
+    }
 
     const MAP_LAYER_SPECS = {
       normal: {
@@ -3338,7 +4949,7 @@
       if (Array.isArray(userCoords) && userCoords.length === 2) {
         return { lat: userCoords[0], lon: userCoords[1] };
       }
-      return { lat: 25.7905, lon: -108.9859 };
+      return { lat: 25.568, lon: -108.467 };
     }
 
     function formatDistanceAndEta(fromLat, fromLon, toLat, toLon) {
@@ -3362,14 +4973,14 @@
         }
       };
 
-      const hasRegion = /\b(sinaloa|mochis|los mochis|guasave|culiacan|culiacán|mazatlan|mazatlán|ahome|sonora|mexico|méxico)\b/i.test(lower);
+      const hasRegion = /\b(sinaloa|guasave|mochis|los mochis|culiacan|culiacán|mazatlan|mazatlán|ahome|sonora|mexico|méxico)\b/i.test(lower);
 
       if (hasRegion) {
         addUnique(clean);
         if (!/mexico|méxico/i.test(lower)) addUnique(`${clean}, México`);
       } else {
-        addUnique(`${clean}, Los Mochis, Sinaloa, México`);
         addUnique(`${clean}, Guasave, Sinaloa, México`);
+        addUnique(`${clean}, Los Mochis, Sinaloa, México`);
         addUnique(`${clean}, Sinaloa, México`);
         addUnique(`${clean}, México`);
       }
@@ -3752,791 +5363,1112 @@
       grid.innerHTML = '';
       for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement('div'));
       for (let d = 1; d <= daysInMonth; d++) {
-        const key = `${y}-${m + 1}-${d}`;
+        const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const cell = document.createElement('button');
         cell.type = 'button';
         cell.className = 'cal-cell';
-        if (d === today.getDate() && m === today.getMonth() && y === today.getFullYear()) cell.classList.add('today');
-        if (localStorage.getItem('cal_note_' + key)) cell.classList.add('has-note');
         cell.textContent = d;
+        if (d === today.getDate() && m === today.getMonth() && y === today.getFullYear()) cell.classList.add('today');
+        if (localStorage.getItem('cal_' + key)) cell.classList.add('has-note');
         cell.onclick = () => {
           selectedDateKey = key;
-          const note = localStorage.getItem('cal_note_' + key) || '';
-          document.getElementById('calEventInput').value = note;
-          document.getElementById('calSelectedInfo').textContent = `Día ${d}/${m + 1}/${y}: ${note || 'Sin recordatorios'}`;
+          document.getElementById('calEventInput').value = localStorage.getItem('cal_' + key) || '';
+          document.getElementById('calSelectedInfo').textContent = `Día ${key}: ${localStorage.getItem('cal_' + key) || 'Sin nota'}`;
         };
         grid.appendChild(cell);
       }
     }
-    function shiftMonth(delta) { calDate.setMonth(calDate.getMonth() + delta); renderCalendar(); }
+    function shiftMonth(d) { calDate.setMonth(calDate.getMonth() + d); renderCalendar(); }
     function saveCalEvent() {
       if (!selectedDateKey) return;
       const val = document.getElementById('calEventInput').value.trim();
-      if (val) localStorage.setItem('cal_note_' + selectedDateKey, val);
-      else localStorage.removeItem('cal_note_' + selectedDateKey);
+      if (val) localStorage.setItem('cal_' + selectedDateKey, val);
+      else localStorage.removeItem('cal_' + selectedDateKey);
       renderCalendar();
-      document.getElementById('calSelectedInfo').textContent = `Guardado para ${selectedDateKey}`;
+      document.getElementById('calSelectedInfo').textContent = `Día ${selectedDateKey}: ${val || 'Nota eliminada'}`;
     }
 
-    /* ===================== TELÉFONO ===================== */
-    function addDial(d) { document.getElementById('dialBox').value += d; }
-    function delDial() { const el = document.getElementById('dialBox'); el.value = el.value.slice(0, -1); }
-    function renderCallHistory() {
-      const list = JSON.parse(localStorage.getItem('dash_calls') || '[]');
-      const box = document.getElementById('callHistoryList');
-      box.innerHTML = list.length ? '' : '<div style="font-size:12px; color:var(--muted);">Sin llamadas registradas aún</div>';
-      list.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'list-btn';
-        div.textContent = `📞 ${item.num} · ${item.time}`;
-        div.onclick = () => { document.getElementById('dialBox').value = item.num; };
-        box.appendChild(div);
-      });
-    }
-    function triggerCall() {
-      const num = document.getElementById('dialBox').value.trim();
-      if (!num) return;
-      const list = JSON.parse(localStorage.getItem('dash_calls') || '[]');
-      const nowStr = new Date().toLocaleTimeString('es-419', { hour: 'numeric', minute: '2-digit', hour12: true });
-      list.unshift({ num, time: nowStr });
-      localStorage.setItem('dash_calls', JSON.stringify(list.slice(0, 20)));
-      renderCallHistory();
-      window.location.href = `tel:${encodeURIComponent(num)}`;
-    }
-    renderCallHistory();
-
-    /* ===================== VIDEO ===================== */
-    const vidEl = document.getElementById('vidEl');
+    /* ===================== VIDEO Y TELÉFONO ===================== */
+    let videos = [];
     document.getElementById('vidInput').addEventListener('change', (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      const box = document.getElementById('vidList');
-      box.innerHTML = '';
-      files.forEach((f, i) => {
-        const url = URL.createObjectURL(f);
+      videos = files.map(f => ({ name: f.name, url: URL.createObjectURL(f) }));
+      const list = document.getElementById('vidList');
+      list.innerHTML = '';
+      videos.forEach((v, idx) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'list-btn';
-        b.textContent = `${i + 1}. ${f.name}`;
-        b.onclick = () => {
-          audEl.pause();
-          setPlayVisual(false);
-          vidEl.src = url;
-          applyVol();
-          document.getElementById('vidName').textContent = f.name;
-          vidEl.play().catch(() => {});
-        };
-        box.appendChild(b);
-        if (i === 0) {
-          audEl.pause();
-          setPlayVisual(false);
-          vidEl.src = url;
-          applyVol();
-          document.getElementById('vidName').textContent = f.name;
-          vidEl.play().catch(() => {});
-        }
+        b.textContent = `🎬 ${v.name}`;
+        b.onclick = () => playVid(idx);
+        list.appendChild(b);
       });
+      playVid(0);
     });
+    function playVid(idx) {
+      const item = videos[idx]; if (!item) return;
+      const vid = document.getElementById('vidEl');
+      vid.src = item.url; vid.volume = muted ? 0 : vol / 100; vid.play().catch(() => {});
+      document.getElementById('vidName').textContent = `Reproduciendo: ${item.name}`;
+    }
 
-    /* ===================== RADIO ===================== */
-    let band = 'FM', fm = 98.1, am = 1110, rPlay = false;
-    const fmP = [93.7, 94.5, 98.1, 100.9, 104.7], amP = [650, 790, 1010, 1110, 1280];
+    const callHistory = [];
+    function renderCallHistory() {
+      const box = document.getElementById('callHistoryList');
+      box.innerHTML = '';
+      callHistory.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'list-btn';
+        div.textContent = `📞 ${c}`;
+        box.appendChild(div);
+      });
+    }
+    function addDial(d) { document.getElementById('dialBox').value += d; }
+    function delDial() { const el = document.getElementById('dialBox'); el.value = el.value.slice(0, -1); }
+    function triggerCall() {
+      const num = document.getElementById('dialBox').value.trim();
+      if (!num) return;
+      callHistory.unshift(`${num} (${new Date().toLocaleTimeString('es-419', { hour: 'numeric', minute: '2-digit', hour12: true })})`);
+      renderCallHistory();
+      document.getElementById('dialBox').value = '';
+    }
+
+    /* ===================== RADIO FM / AM ===================== */
+    let band = 'FM', freq = 98.1, rPlaying = false, radioCtx = null, radioOsc = null;
+    const presets = { FM: [89.5, 94.1, 98.1, 102.5, 106.9], AM: [540, 710, 900, 1150, 1420] };
     function setBand(b) {
-      band = b;
+      band = b; freq = b === 'FM' ? 98.1 : 710;
       document.getElementById('bFM').classList.toggle('active', b === 'FM');
       document.getElementById('bAM').classList.toggle('active', b === 'AM');
-      drawR();
+      renderRadio();
     }
     function stepFreq(d) {
-      if (band === 'FM') fm = Math.max(87.5, Math.min(108.0, Number((fm + d).toFixed(1))));
-      else am = Math.max(530, Math.min(1700, am + Math.round(d * 50)));
-      drawR();
+      freq = band === 'FM'
+        ? Math.max(87.5, Math.min(108.0, +(freq + d).toFixed(1)))
+        : Math.max(530, Math.min(1700, Math.round(freq + d * 50)));
+      renderRadio();
     }
-    function drawR() {
-      document.getElementById('freqTxt').textContent = band === 'FM' ? `${fm.toFixed(1)} FM` : `${am} AM`;
+    function toggleRPlay() {
+      rPlaying = !rPlaying;
+      if (rPlaying) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          radioCtx = radioCtx || new AC();
+          if (radioCtx.state === 'suspended') radioCtx.resume();
+          radioOsc = radioCtx.createOscillator();
+          const gain = radioCtx.createGain();
+          radioOsc.type = 'sine';
+          radioOsc.frequency.value = band === 'FM' ? 110 + (freq - 87.5) * 8 : 140 + (freq - 530) * 0.1;
+          gain.gain.value = (muted ? 0 : vol / 100) * 0.03;
+          radioOsc.connect(gain); gain.connect(radioCtx.destination);
+          radioOsc.start();
+        } catch {}
+      } else if (radioOsc) {
+        try { radioOsc.stop(); radioOsc.disconnect(); } catch {}
+        radioOsc = null;
+      }
+      renderRadio();
+    }
+    function renderRadio() {
+      document.getElementById('freqTxt').textContent = `${band === 'FM' ? freq.toFixed(1) : freq} ${band}`;
+      document.getElementById('rPlayBtn').textContent = rPlaying ? '⏸' : '▶';
       const row = document.getElementById('presetsRow');
       row.innerHTML = '';
-      (band === 'FM' ? fmP : amP).forEach(v => {
+      presets[band].forEach(p => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'btn';
-        b.textContent = band === 'FM' ? v.toFixed(1) : v;
-        b.onclick = () => { if (band === 'FM') fm = v; else am = v; drawR(); };
+        b.className = 'btn' + (p === freq ? ' active' : '');
+        b.textContent = p;
+        b.onclick = () => { freq = p; renderRadio(); };
         row.appendChild(b);
       });
     }
-    function toggleRPlay() {
-      rPlay = !rPlay;
-      document.getElementById('rPlayBtn').textContent = rPlay ? '⏸' : '▶';
-    }
-    drawR();
+    renderRadio();
 
-    /* ===================== REPRODUCTOR DE MÚSICA Y PERSISTENCIA LOCAL ===================== */
-    const audEl = document.getElementById('audEl');
-
-    function safeLoadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
+    /* ===================== GOOGLE MAPS EMBED INTEGRADO ===================== */
+    let gmapsInitialized = false;
+    function initGmapsEmbed() {
+      const iframe = document.getElementById('visorMapaGmaps');
+      if (!iframe) return;
+      if (!gmapsInitialized) {
+        gmapsInitialized = true;
+        iframe.src = 'https://maps.google.com/maps?q=Guasave,Sinaloa&t=&z=14&ie=UTF8&iwloc=&output=embed';
       }
     }
 
-    function persistMusicState() {
-      try {
-        localStorage.setItem('carplay_artist_plays', JSON.stringify(artistPlays));
-        localStorage.setItem('carplay_track_plays', JSON.stringify(trackPlays));
-        localStorage.setItem('carplay_liked_ids', JSON.stringify(likedIds));
-        localStorage.setItem('carplay_user_playlists', JSON.stringify(userPlaylists));
-        localStorage.setItem('carplay_saved_weekly', JSON.stringify(savedWeeklyIds));
-        localStorage.setItem('carplay_day_history', JSON.stringify(dayHistory));
-      } catch {}
+    function buscarDestinoGmaps(e) {
+      e.preventDefault();
+      const destino = document.getElementById('inputDestinoGmaps').value.trim();
+      const iframe = document.getElementById('visorMapaGmaps');
+      if (destino && iframe) {
+        gmapsInitialized = true;
+        iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(destino)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      }
     }
 
-    let artistPlays = safeLoadJson('carplay_artist_plays', {});
-    let trackPlays = safeLoadJson('carplay_track_plays', {});
-    let likedIds = safeLoadJson('carplay_liked_ids', []);
-    let userPlaylists = safeLoadJson('carplay_user_playlists', []);
-    let savedWeeklyIds = safeLoadJson('carplay_saved_weekly', []);
-    let dayHistory = safeLoadJson('carplay_day_history', {});
-    let tracks = [];
-    let currentTrackIdx = -1, repeatMode = false, pendingAddIdx = 0;
+    /* ===================== SPOTIFY EMBED: DETECCIÓN REAL DE BLOQUEO EN MARCO ===================== */
+    let spotifyLoadTimer = null;
+    let spotifyConfirmedLoaded = false;
 
-    const subtabTitles = { inicio: 'Inicio', explorar: 'Explorar', biblioteca: 'Biblioteca', busqueda: 'Búsqueda' };
+    function checkSpotifyEmbedStatus() {
+      const iframe = document.getElementById('spotifyEmbedFrame');
+      const card = document.getElementById('spotifyFallbackCard');
+      const reasonEl = document.getElementById('spotifyDiagReason');
+      if (!iframe || !card) return;
 
-    function switchMusicSubtab(sub) {
-      document.querySelectorAll('.m-nav-item').forEach(b => b.classList.remove('active'));
-      document.getElementById('mnav-' + sub)?.classList.add('active');
-      document.getElementById('mSubtabTitle').textContent = subtabTitles[sub] || 'Inicio';
-      ['inicio', 'explorar', 'biblioteca', 'busqueda'].forEach(id => {
-        document.getElementById('mpane-' + id).classList.toggle('active', id === sub);
-      });
-      renderMusicAll();
-    }
-
-    function getTrackKey(t) { return `${t.artist} — ${t.title}`; }
-
-    async function readCover(file) {
-      try {
-        const buf = await file.slice(0, 2 * 1024 * 1024).arrayBuffer();
-        const b = new Uint8Array(buf);
-        if (b[0] !== 0x49 || b[1] !== 0x44 || b[2] !== 0x33) return null;
-        const major = b[3];
-        const size = ((b[6] & 0x7f) << 21) | ((b[7] & 0x7f) << 14) | ((b[8] & 0x7f) << 7) | (b[9] & 0x7f);
-        let pos = 10, end = Math.min(b.length, 10 + size);
-        while (pos + 10 < end) {
-          const id = String.fromCharCode(b[pos], b[pos + 1], b[pos + 2], b[pos + 3]);
-          const fSize = major === 4
-            ? ((b[pos + 4] & 0x7f) << 21) | ((b[pos + 5] & 0x7f) << 14) | ((b[pos + 6] & 0x7f) << 7) | (b[pos + 7] & 0x7f)
-            : (b[pos + 4] << 24) | (b[pos + 5] << 16) | (b[pos + 6] << 8) | b[pos + 7];
-          pos += 10;
-          if (fSize <= 0 || pos + fSize > end) break;
-          if (id === 'APIC') {
-            let p = pos;
-            const enc = b[p++];
-            let mime = '';
-            while (p < pos + fSize && b[p] !== 0) mime += String.fromCharCode(b[p++]);
-            p += 2;
-            if (enc === 1 || enc === 2) {
-              while (p + 1 < pos + fSize && !(b[p] === 0 && b[p + 1] === 0)) p += 2;
-              p += 2;
-            } else {
-              while (p < pos + fSize && b[p] !== 0) p++;
-              p++;
-            }
-            if (p < pos + fSize) return URL.createObjectURL(new Blob([b.slice(p, pos + fSize)], { type: mime || 'image/jpeg' }));
-          }
-          pos += fSize;
+      if (window.location.protocol === 'file:') {
+        card.classList.add('visible');
+        if (reasonEl) {
+          reasonEl.textContent = 'Estás abriendo la página desde archivo local (file://). Muchos navegadores y reproductores externos bloquean cookies o iframes en file://.';
         }
-      } catch {}
-      return null;
-    }
-
-    async function extractCoverTheme(imgUrl) {
-      if (!imgUrl) return null;
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          try {
-            const c = document.createElement('canvas'); c.width = 24; c.height = 24;
-            const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 24, 24);
-            const data = ctx.getImageData(0, 0, 24, 24).data;
-            let r = 0, g = 0, b = 0, count = 0;
-            for (let i = 0; i < data.length; i += 4) { r += data[i]; g += data[i + 1]; b += data[i + 2]; count++; }
-            r = Math.round(r / count); g = Math.round(g / count); b = Math.round(b / count);
-            const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-            resolve({ color: `rgb(${r}, ${g}, ${b})`, light: lum > 175 });
-          } catch { resolve(null); }
-        };
-        img.onerror = () => resolve(null);
-        img.src = imgUrl;
-      });
-    }
-
-    function applyCoverTheme(tr) {
-      const ov = document.getElementById('npOverlay');
-      ov.style.background = (tr && tr.color) ? tr.color : '#4e2a8c';
-      ov.classList.toggle('light-theme', Boolean(tr && tr.light));
-    }
-
-    function syncSplitPlayerCard() {
-      const tr = tracks[currentTrackIdx];
-      const coverEl = document.getElementById('splitPlayerCover');
-      const titleEl = document.getElementById('splitTrackTitle');
-      const artistEl = document.getElementById('splitTrackArtist');
-      const playSvg = document.getElementById('splitPlaySvg');
-      const isPlaying = !audEl.paused && Boolean(tr);
-
-      const pauseSvg = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
-      const playIconSvg = '<polygon points="6 4 20 12 6 20 6 4"/>';
-      playSvg.innerHTML = isPlaying ? pauseSvg : playIconSvg;
-
-      if (!tr) {
-        coverEl.style.display = 'none';
-        coverEl.src = '';
-        titleEl.textContent = 'Sin música reproduciendo';
-        artistEl.textContent = 'Toca ♪ Música para cargar archivos';
         return;
       }
 
-      titleEl.textContent = tr.title;
-      artistEl.textContent = `${tr.artist}${isPlaying ? ' · Reproduciendo' : ' · En pausa'}`;
+      if (navigator.onLine === false) {
+        card.classList.add('visible');
+        if (reasonEl) {
+          reasonEl.textContent = 'No hay conexión a internet en este momento para cargar el reproductor embebido de Spotify.';
+        }
+        return;
+      }
 
-      if (tr.cover) {
-        coverEl.src = tr.cover;
-        coverEl.style.display = 'block';
-      } else {
-        coverEl.style.display = 'none';
-        coverEl.src = '';
+      if (spotifyConfirmedLoaded) {
+        card.classList.remove('visible');
+        return;
+      }
+
+      clearTimeout(spotifyLoadTimer);
+      spotifyLoadTimer = setTimeout(() => {
+        if (!spotifyConfirmedLoaded) {
+          card.classList.add('visible');
+          if (reasonEl) {
+            reasonEl.textContent = 'Spotify tardó demasiado o bloqueó el marco embebido (común en navegadores con prevención estricta de rastreo/cookies o restricciones del servidor).';
+          }
+        }
+      }, 6500);
+    }
+
+    function retrySpotifyEmbed() {
+      const iframe = document.getElementById('spotifyEmbedFrame');
+      const card = document.getElementById('spotifyFallbackCard');
+      if (!iframe) return;
+      spotifyConfirmedLoaded = false;
+      if (card) card.classList.remove('visible');
+      const baseSrc = iframe.getAttribute('src');
+      iframe.setAttribute('src', '');
+      requestAnimationFrame(() => {
+        iframe.setAttribute('src', baseSrc);
+        checkSpotifyEmbedStatus();
+      });
+    }
+
+    document.getElementById('spotifyEmbedFrame').addEventListener('load', () => {
+      clearTimeout(spotifyLoadTimer);
+      const iframe = document.getElementById('spotifyEmbedFrame');
+      const card = document.getElementById('spotifyFallbackCard');
+      const reasonEl = document.getElementById('spotifyDiagReason');
+      if (!iframe || !iframe.getAttribute('src')) return;
+
+      try {
+        const doc = iframe.contentDocument;
+        if (doc && (!doc.body || doc.body.innerHTML.trim() === '')) {
+          spotifyConfirmedLoaded = false;
+          if (card) card.classList.add('visible');
+          if (reasonEl) {
+            reasonEl.textContent = 'El navegador o el servidor devolvió un marco vacío al intentar cargar Spotify.';
+          }
+          return;
+        }
+      } catch {
+        // Cross-origin normal cuando el marco cargó
+      }
+
+      spotifyConfirmedLoaded = true;
+      if (card) card.classList.remove('visible');
+    });
+
+    document.getElementById('spotifyEmbedFrame').addEventListener('error', () => {
+      clearTimeout(spotifyLoadTimer);
+      spotifyConfirmedLoaded = false;
+      const card = document.getElementById('spotifyFallbackCard');
+      const reasonEl = document.getElementById('spotifyDiagReason');
+      if (card) card.classList.add('visible');
+      if (reasonEl) {
+        reasonEl.textContent = 'Error de red o bloqueo de seguridad al cargar el reproductor embebido de Spotify.';
+      }
+    });
+
+    /* ===================== REPRODUCTOR DE MÚSICA (100% ARCHIVOS DEL ALMACENAMIENTO) ===================== */
+    let tracks = [];
+    let currentTrackIdx = -1;
+    let queue = [];
+    let queuePos = -1;
+    let repeatMode = 0;
+    let shuffleOn = false;
+    let activePlaylistName = 'Canciones favoritas';
+    let likedIds = new Set();
+    let playCounts = {};
+    let playlists = [];
+    let weeklyAlbums = [];
+    let modalTrackIdx = -1;
+    let currentSubtab = 'inicio';
+
+    const SUBTAB_TITLES = { inicio: 'Inicio', explorar: 'Explorar', biblioteca: 'Biblioteca', busqueda: 'Búsqueda' };
+    const GENRE_DEFS = [
+      { key: 'pop', title: 'Pop', sub: 'Pop y urbano' },
+      { key: 'rock', title: 'Rock', sub: 'Rock y alternativa' },
+      { key: 'electro', title: 'Electrónica', sub: 'Electrónica y house' },
+      { key: 'regional', title: 'Regional / Latino', sub: 'Latina y regional' }
+    ];
+
+    const audioEl = document.getElementById('audEl');
+
+    function extractCoverFromFile(file) {
+      return new Promise((resolve) => {
+        if (!window.jsmediatags || !file) return resolve(null);
+        try {
+          window.jsmediatags.read(file, {
+            onSuccess: (tag) => {
+              const pic = tag.tags?.picture;
+              if (pic && pic.data && pic.data.length) {
+                let b64 = '';
+                const bytes = pic.data;
+                for (let i = 0; i < bytes.length; i++) b64 += String.fromCharCode(bytes[i]);
+                resolve(`data:${pic.format || 'image/jpeg'};base64,${b64}`);
+              } else resolve(null);
+            },
+            onError: () => resolve(null)
+          });
+        } catch { resolve(null); }
+      });
+    }
+
+    function parseArtistTitle(filename) {
+      const clean = filename.replace(/\.[^/.]+$/, '').replace(/[_]+/g, ' ').trim();
+      const parts = clean.split(/\s*-\s*/);
+      if (parts.length >= 2) return { artist: parts[0].trim(), title: parts.slice(1).join(' - ').trim() };
+      return { artist: 'Artista local', title: clean || 'Pista de audio' };
+    }
+
+    function detectGenre(text) {
+      const t = text.toLowerCase();
+      if (/rock|metal|punk|indie|guitar/.test(t)) return 'rock';
+      if (/electro|house|techno|dj|remix|synth|bass|edm/.test(t)) return 'electro';
+      if (/corrido|banda|cumbia|salsa|reggaeton|urbano|latino|norte/.test(t)) return 'regional';
+      return 'pop';
+    }
+
+    function getDominantColor(imgEl, fallbackHex = '#4e2a8c') {
+      try {
+        if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) return fallbackHex;
+        const c = document.createElement('canvas');
+        c.width = 16; c.height = 16;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0, 16, 16);
+        const data = ctx.getImageData(0, 0, 16, 16).data;
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let i = 0; i < data.length; i += 16) {
+          r += data[i]; g += data[i + 1]; b += data[i + 2]; n++;
+        }
+        if (!n) return fallbackHex;
+        r = Math.round(r / n); g = Math.round(g / n); b = Math.round(b / n);
+        return `rgb(${r}, ${g}, ${b})`;
+      } catch { return fallbackHex; }
+    }
+
+    function isLightColor(cssColor) {
+      const m = cssColor && cssColor.match(/\d+/g);
+      if (!m || m.length < 3) return false;
+      const lum = (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255;
+      return lum > 0.62;
+    }
+
+    function ensureWeeklyAlbums() {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const valid = weeklyAlbums.filter(w => w.expiresAt > Date.now());
+      if (valid.length !== weeklyAlbums.length) weeklyAlbums = valid;
+      if (!tracks.length) { weeklyAlbums = []; return; }
+      if (!weeklyAlbums.some(w => w.dayKey === todayKey)) {
+        const shuffled = [...tracks].sort(() => Math.random() - 0.5);
+        const dayLabel = new Date().toLocaleDateString('es-419', { weekday: 'long', day: 'numeric', month: 'short' });
+        weeklyAlbums.unshift({
+          id: 'wk_' + Date.now(),
+          name: `Álbum del día · ${dayLabel}`,
+          dayKey: todayKey,
+          expiresAt: Date.now() + 24 * 60 * 60 * 1000,
+          trackIds: shuffled.slice(0, Math.min(6, shuffled.length)).map(t => t.id)
+        });
+        weeklyAlbums = weeklyAlbums.slice(0, 4);
       }
     }
 
+    document.getElementById('audInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      for (const f of files) {
+        const { artist, title } = parseArtistTitle(f.name);
+        const coverUrl = await extractCoverFromFile(f);
+        tracks.push({
+          id: 'trk_' + Math.random().toString(36).slice(2, 9),
+          title, artist, genre: detectGenre(`${artist} ${title} ${f.name}`),
+          url: URL.createObjectURL(f), coverUrl
+        });
+      }
+      ensureWeeklyAlbums();
+      if (currentTrackIdx === -1 && tracks.length) {
+        queue = tracks.map((_, i) => i);
+        queuePos = 0;
+        loadTrackAt(0, false, 'Tus canciones');
+      }
+      renderMusicAll();
+      syncSplitPlayerCard();
+    });
+
+    function switchMusicSubtab(tab) {
+      currentSubtab = tab;
+      document.querySelectorAll('.m-nav-item').forEach(el => el.classList.remove('active'));
+      document.getElementById('mnav-' + tab)?.classList.add('active');
+      document.querySelectorAll('.m-scroll').forEach(el => el.classList.remove('active'));
+      document.getElementById('mpane-' + tab)?.classList.add('active');
+      document.getElementById('mSubtabTitle').textContent = SUBTAB_TITLES[tab] || 'Música';
+      renderMusicAll();
+    }
+
+    function renderMusicAll() {
+      ensureWeeklyAlbums();
+      renderArtists();
+      renderInspiredMixes();
+      renderGenres();
+      renderMostPlayed();
+      renderWeeklyAlbums();
+      renderLibrary();
+      renderMusicSearch();
+      updateMiniPlayer();
+      syncSplitPlayerCard();
+    }
+
+    function renderArtists() {
+      const row = document.getElementById('mArtistsRow');
+      row.innerHTML = '';
+      if (!tracks.length) {
+        row.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">Aún no hay artistas cargados. Toca <strong>+ Subir canciones</strong> para elegir archivos de tu almacenamiento.</div>';
+        return;
+      }
+      const map = new Map();
+      tracks.forEach((t, idx) => {
+        if (!map.has(t.artist)) map.set(t.artist, { name: t.artist, coverUrl: t.coverUrl, indices: [] });
+        map.get(t.artist).indices.push(idx);
+        if (!map.get(t.artist).coverUrl && t.coverUrl) map.get(t.artist).coverUrl = t.coverUrl;
+      });
+      Array.from(map.values()).slice(0, 6).forEach((art) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'm-artist-btn';
+        const inner = art.coverUrl
+          ? `<img src="${art.coverUrl}" alt="" />`
+          : `<span>${art.name.charAt(0).toUpperCase()}</span>`;
+        btn.innerHTML = `<div class="m-artist-circle">${inner}</div><span style="font-size:13px; font-weight:600; max-width:105px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${art.name}</span>`;
+        btn.onclick = () => playQueue(art.indices, 0, `Artista · ${art.name}`);
+        row.appendChild(btn);
+      });
+    }
+
+    function renderInspiredMixes() {
+      const box = document.getElementById('mInspiredMixes');
+      box.innerHTML = '';
+      if (!tracks.length) {
+        box.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">Reproduce o sube canciones para generar mixes inspirados.</div>';
+        return;
+      }
+      const seeds = currentTrackIdx >= 0
+        ? [tracks[currentTrackIdx], ...tracks.filter((_, i) => i !== currentTrackIdx)].slice(0, 4)
+        : tracks.slice(0, 4);
+
+      seeds.forEach((seed) => {
+        const related = tracks
+          .map((t, i) => ({ t, i }))
+          .filter(({ t }) => t.id === seed.id || t.artist === seed.artist || t.genre === seed.genre)
+          .map(({ i }) => i);
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'm-mix-tile';
+        const thumb = seed.coverUrl ? `<img src="${seed.coverUrl}" alt="" />` : `<span>${seed.title.charAt(0).toUpperCase()}</span>`;
+        tile.innerHTML = `<div class="m-thumb">${thumb}</div><div style="min-width:0; flex:1;"><div style="font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Mix de ${seed.title}</div><div style="font-size:12px; color:#a3a3b2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${seed.artist}</div></div>`;
+        tile.onclick = () => playQueue(related.length ? related : [0], 0, `Mix de ${seed.title}`);
+        box.appendChild(tile);
+      });
+    }
+
+    function renderGenres() {
+      const box = document.getElementById('mGenresGrid');
+      box.innerHTML = '';
+      GENRE_DEFS.forEach((g) => {
+        const list = tracks.map((t, i) => ({ t, i })).filter(({ t }) => t.genre === g.key);
+        const firstCover = list.find(x => x.t.coverUrl)?.t.coverUrl;
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'm-mix-tile';
+        const thumb = firstCover ? `<img src="${firstCover}" alt="" />` : `<span>${g.title.charAt(0)}</span>`;
+        tile.innerHTML = `<div class="m-thumb">${thumb}</div><div style="min-width:0; flex:1;"><div style="font-size:15px; font-weight:700;">${g.title}</div><div style="font-size:12px; color:#a3a3b2;">${list.length ? `${list.length} canciones` : g.sub}</div></div>`;
+        tile.onclick = () => {
+          if (list.length) playQueue(list.map(x => x.i), 0, `Género · ${g.title}`);
+        };
+        box.appendChild(tile);
+      });
+    }
+
+    function renderMostPlayed() {
+      const box = document.getElementById('mMostPlayedGrid');
+      box.innerHTML = '';
+      if (!tracks.length) {
+        box.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">Sin reproducciones registradas todavía.</div>';
+        return;
+      }
+      const ranked = tracks
+        .map((t, i) => ({ t, i, c: playCounts[t.id] || 0 }))
+        .sort((a, b) => b.c - a.c || a.i - b.i)
+        .slice(0, 6);
+
+      ranked.forEach(({ t, i, c }) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'm-song-card';
+        const cov = t.coverUrl ? `<img src="${t.coverUrl}" alt="" />` : `<span>${t.title.charAt(0).toUpperCase()}</span>`;
+        card.innerHTML = `<div class="m-sq-cover">${cov}</div><div style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.title}</div><div style="font-size:11px; color:#a3a3b2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.artist} · ${c} reprod.</div>`;
+        card.onclick = () => playQueue([i], 0, 'Más escuchadas');
+        box.appendChild(card);
+      });
+    }
+
+    function renderWeeklyAlbums() {
+      const box = document.getElementById('mWeeklyGrid');
+      box.innerHTML = '';
+      if (!weeklyAlbums.length) {
+        box.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">Sube canciones para generar los álbumes diarios temporales.</div>';
+        return;
+      }
+      weeklyAlbums.forEach((wk) => {
+        const remHrs = Math.max(1, Math.ceil((wk.expiresAt - Date.now()) / 3600000));
+        const indices = wk.trackIds.map(id => tracks.findIndex(t => t.id === id)).filter(i => i >= 0);
+        const card = document.createElement('div');
+        card.className = 'm-weekly-card';
+        card.innerHTML = `
+          <div style="font-size:14px; font-weight:700;">${wk.name}</div>
+          <div style="font-size:11px; color:#fbbf24;">Temporal · expira en ~${remHrs} h (${indices.length} temas)</div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button class="btn primary" type="button" style="padding:5px 10px; font-size:12px; flex:1;">▶ Reproducir</button>
+            <button class="btn" type="button" style="padding:5px 10px; font-size:12px; color:#ffffff;">Guardar</button>
+          </div>
+        `;
+        const [playB, saveB] = card.querySelectorAll('button');
+        playB.onclick = () => { if (indices.length) playQueue(indices, 0, wk.name); };
+        saveB.onclick = () => {
+          playlists.push({ id: 'pl_' + Date.now(), name: wk.name.replace('Temporal · ', ''), trackIds: [...wk.trackIds] });
+          renderLibrary();
+        };
+        box.appendChild(card);
+      });
+    }
+
+    function buildMosaicHTML(trackIds) {
+      const imgs = trackIds
+        .map(id => tracks.find(t => t.id === id)?.coverUrl)
+        .filter(Boolean)
+        .slice(0, 4);
+      if (imgs.length >= 4) {
+        return `<div class="m-pl-cover mosaic">${imgs.map(u => `<img src="${u}" alt="" />`).join('')}</div>`;
+      }
+      if (imgs.length >= 1) {
+        return `<div class="m-pl-cover"><img src="${imgs[0]}" alt="" style="width:100%; height:100%; object-fit:cover;" /></div>`;
+      }
+      return `<div class="m-pl-cover">+</div>`;
+    }
+
+    function renderLibrary() {
+      document.getElementById('mFavCount').textContent = `${likedIds.size} ${likedIds.size === 1 ? 'canción' : 'canciones'}`;
+      const songsBox = document.getElementById('mAllSongsGrid');
+      songsBox.innerHTML = '';
+      if (!tracks.length) {
+        songsBox.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">No hay canciones en tu biblioteca todavía.</div>';
+      } else {
+        tracks.forEach((t, i) => {
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'm-lib-row';
+          const thumb = t.coverUrl ? `<img src="${t.coverUrl}" alt="" />` : `<span>${t.title.charAt(0).toUpperCase()}</span>`;
+          row.innerHTML = `<div class="m-thumb" style="width:44px; height:44px;">${thumb}</div><div style="min-width:0; flex:1;"><div style="font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.title}</div><div style="font-size:12px; color:#a3a3b2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.artist}</div></div>`;
+          row.onclick = () => playQueue(tracks.map((_, idx) => idx), i, 'Tus canciones');
+          songsBox.appendChild(row);
+        });
+      }
+
+      const plBox = document.getElementById('mPlaylistsGrid');
+      plBox.innerHTML = '';
+      document.getElementById('mPlCount').textContent = playlists.length;
+
+      const createTile = document.createElement('button');
+      createTile.type = 'button';
+      createTile.className = 'm-pl-tile';
+      createTile.innerHTML = `<div class="m-pl-cover">+</div><div style="font-size:14px; font-weight:600;">Crear playlist</div>`;
+      createTile.onclick = () => { modalTrackIdx = currentTrackIdx >= 0 ? currentTrackIdx : -1; openPlaylistModal(modalTrackIdx, true); };
+      plBox.appendChild(createTile);
+
+      playlists.forEach((pl) => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'm-pl-tile';
+        tile.innerHTML = `${buildMosaicHTML(pl.trackIds)}<div style="font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${pl.name}</div><div style="font-size:11px; color:#a3a3b2;">${pl.trackIds.length} canciones</div>`;
+        tile.onclick = () => {
+          const idxs = pl.trackIds.map(id => tracks.findIndex(t => t.id === id)).filter(i => i >= 0);
+          if (idxs.length) playQueue(idxs, 0, pl.name);
+        };
+        plBox.appendChild(tile);
+      });
+    }
+
+    function renderMusicSearch() {
+      const q = (document.getElementById('mSearchInput')?.value || '').trim().toLowerCase();
+      const box = document.getElementById('mSearchResults');
+      if (!box) return;
+      box.innerHTML = '';
+      const matches = tracks
+        .map((t, i) => ({ t, i }))
+        .filter(({ t }) => !q || t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q));
+
+      if (!matches.length) {
+        box.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">Sin resultados.</div>';
+        return;
+      }
+      matches.forEach(({ t, i }) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'm-lib-row';
+        const thumb = t.coverUrl ? `<img src="${t.coverUrl}" alt="" />` : `<span>${t.title.charAt(0).toUpperCase()}</span>`;
+        row.innerHTML = `<div class="m-thumb" style="width:44px; height:44px;">${thumb}</div><div style="min-width:0; flex:1;"><div style="font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.title}</div><div style="font-size:12px; color:#a3a3b2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.artist}</div></div>`;
+        row.onclick = () => playQueue(matches.map(m => m.i), matches.findIndex(m => m.i === i), 'Búsqueda');
+        box.appendChild(row);
+      });
+    }
+
+    function playQueue(indices, startPos = 0, sourceLabel = 'Playlist') {
+      if (!indices.length) return;
+      queue = [...indices];
+      queuePos = Math.max(0, Math.min(startPos, queue.length - 1));
+      activePlaylistName = sourceLabel;
+      loadTrackAt(queue[queuePos], true, sourceLabel);
+    }
+
+    function playPlaylistByIds(idSet, label) {
+      const idxs = Array.from(idSet).map(id => tracks.findIndex(t => t.id === id)).filter(i => i >= 0);
+      if (idxs.length) playQueue(idxs, 0, label);
+    }
+
+    function loadTrackAt(trackIdx, autoPlay = true, sourceLabel = null) {
+      const t = tracks[trackIdx];
+      if (!t) return;
+      currentTrackIdx = trackIdx;
+      if (sourceLabel) activePlaylistName = sourceLabel;
+      audioEl.src = t.url;
+      audioEl.volume = muted ? 0 : vol / 100;
+      playCounts[t.id] = (playCounts[t.id] || 0) + 1;
+      updateNowPlayingUI();
+      updateMiniPlayer();
+      syncSplitPlayerCard();
+      if (autoPlay) audioEl.play().catch(() => {});
+    }
+
+    function togglePlayPause() {
+      if (!tracks.length) return;
+      if (currentTrackIdx === -1) {
+        playQueue(tracks.map((_, i) => i), 0, 'Tus canciones');
+        return;
+      }
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+    }
+
+    function playNextTrack() {
+      if (!queue.length) return;
+      if (shuffleOn) {
+        queuePos = Math.floor(Math.random() * queue.length);
+      } else {
+        queuePos = (queuePos + 1) % queue.length;
+      }
+      loadTrackAt(queue[queuePos], true);
+    }
+
+    function playPrevTrack() {
+      if (!queue.length) return;
+      if (audioEl.currentTime > 3) { audioEl.currentTime = 0; return; }
+      queuePos = (queuePos - 1 + queue.length) % queue.length;
+      loadTrackAt(queue[queuePos], true);
+    }
+
+    function toggleRepeat() { repeatMode = (repeatMode + 1) % 3; updateNowPlayingUI(); }
+    function shuffleTracks() { shuffleOn = !shuffleOn; updateNowPlayingUI(); }
+
+    function startSongMix() {
+      if (currentTrackIdx < 0 || !tracks.length) return;
+      const seed = tracks[currentTrackIdx];
+      const mix = tracks
+        .map((t, i) => ({ t, i }))
+        .filter(({ t }) => t.id === seed.id || t.artist === seed.artist || t.genre === seed.genre)
+        .map(({ i }) => i);
+      playQueue(mix.length ? mix : [currentTrackIdx], 0, `Mix de ${seed.title}`);
+    }
+
+    function toggleCurrentLike() {
+      if (currentTrackIdx < 0) return;
+      const id = tracks[currentTrackIdx].id;
+      if (likedIds.has(id)) likedIds.delete(id); else likedIds.add(id);
+      updateNowPlayingUI();
+      updateMiniPlayer();
+      renderLibrary();
+    }
+
+    function toggleLyrics() {
+      const box = document.getElementById('npLyricsBox');
+      if (currentTrackIdx < 0) return;
+      const t = tracks[currentTrackIdx];
+      const show = box.style.display === 'none';
+      box.style.display = show ? 'block' : 'none';
+      box.textContent = show ? `${t.title} — ${t.artist} (Archivo local sin letra embebida)` : '';
+    }
+
+    function shareTrack() {
+      if (currentTrackIdx < 0) return;
+      const t = tracks[currentTrackIdx];
+      if (navigator.share) navigator.share({ title: t.title, text: `${t.title} - ${t.artist}` }).catch(() => {});
+    }
+
+    function openNowPlaying() {
+      if (currentTrackIdx < 0 && tracks.length) {
+        playQueue(tracks.map((_, i) => i), 0, 'Tus canciones');
+      }
+      updateNowPlayingUI();
+      document.getElementById('npOverlay').classList.add('open');
+    }
+
+    function closeNowPlaying() { document.getElementById('npOverlay').classList.remove('open'); }
+
     function openNowPlayingOrMusic() {
-      if (tracks.length && currentTrackIdx >= 0) {
+      if (currentTrackIdx >= 0 || tracks.length > 0) {
         openNowPlaying();
       } else {
         openPage('music');
       }
     }
 
-    function getWeeklyDayPlaylists() {
-      if (!tracks.length) return [];
-      const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-      const now = Date.now(), dayMs = 24 * 60 * 60 * 1000;
-      const list = [];
-      for (let d = 1; d <= 3; d++) {
-        const dayName = days[d];
-        const recorded = (dayHistory[dayName] || []).filter(id => tracks.some(t => t.id === id));
-        if (!recorded.length) continue;
-        const createdAt = dayHistory[dayName + '_ts'] || now;
-        const expiresAt = createdAt + dayMs;
-        const isSaved = savedWeeklyIds.includes(dayName);
-        if (!isSaved && now > expiresAt) continue;
-        const remHours = Math.max(1, Math.ceil((expiresAt - now) / 3600000));
-        list.push({
-          id: `wk-${dayName}`,
-          dayName,
-          title: `Mix ${dayName} · Semana`,
-          subtitle: isSaved ? 'Guardada permanentemente' : `Caduca en ${remHours} h (24 h)`,
-          trackIds: recorded,
-          isSaved
-        });
-      }
-      return list;
-    }
+    function syncSplitPlayerCard() {
+      const titleEl = document.getElementById('splitTrackTitle');
+      const artistEl = document.getElementById('splitTrackArtist');
+      const coverImg = document.getElementById('splitPlayerCover');
+      const playSvg = document.getElementById('splitPlaySvg');
+      if (!titleEl || !artistEl || !coverImg || !playSvg) return;
 
-    function saveWeeklyPermanent(dayName) {
-      if (!savedWeeklyIds.includes(dayName)) savedWeeklyIds.push(dayName);
-      const pl = getWeeklyDayPlaylists().find(p => p.dayName === dayName);
-      if (pl && !userPlaylists.some(up => up.name === pl.title)) {
-        userPlaylists.push({ id: pl.id, name: pl.title, tracks: pl.trackIds });
-      }
-      persistMusicState();
-      renderMusicAll();
-    }
-
-    function deleteWeeklyPermanent(dayName) {
-      savedWeeklyIds = savedWeeklyIds.filter(d => d !== dayName);
-      userPlaylists = userPlaylists.filter(p => p.id !== `wk-${dayName}`);
-      persistMusicState();
-      renderMusicAll();
-    }
-
-    function renderMusicAll() {
-      const aRow = document.getElementById('mArtistsRow');
-      aRow.innerHTML = '';
-      const aMap = new Map();
-      tracks.forEach(t => {
-        const cur = aMap.get(t.artist) || { name: t.artist, plays: artistPlays[t.artist] || 0, cover: t.cover };
-        cur.plays = artistPlays[t.artist] || cur.plays;
-        if (!cur.cover && t.cover) cur.cover = t.cover;
-        aMap.set(t.artist, cur);
-      });
-      const artistsList = Array.from(aMap.values()).sort((a, b) => b.plays - a.plays);
-      if (!artistsList.length) {
-        aRow.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">No hay artistas ni canciones todavía. Toca "+ Subir canciones" para cargar desde tu almacenamiento.</div>';
+      const t = currentTrackIdx >= 0 ? tracks[currentTrackIdx] : null;
+      if (t) {
+        titleEl.textContent = t.title;
+        artistEl.textContent = t.artist;
+        if (t.coverUrl) {
+          coverImg.src = t.coverUrl;
+          coverImg.style.display = 'block';
+        } else {
+          coverImg.removeAttribute('src');
+          coverImg.style.display = 'none';
+        }
       } else {
-        artistsList.slice(0, 6).forEach(ar => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'm-artist-btn';
-          btn.innerHTML = `<div class="m-artist-circle">${ar.cover ? `<img src="${ar.cover}" alt="">` : `<span>${ar.name.slice(0, 2).toUpperCase()}</span>`}</div><span style="font-size:12px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ar.name}</span>`;
-          btn.onclick = () => {
-            const i = tracks.findIndex(t => t.artist === ar.name);
-            if (i >= 0) playTrackAt(i, 'Tus artistas favoritos');
-          };
-          aRow.appendChild(btn);
-        });
+        titleEl.textContent = 'Sin música reproduciendo';
+        artistEl.textContent = 'Toca ♪ Música para cargar archivos';
+        coverImg.removeAttribute('src');
+        coverImg.style.display = 'none';
       }
 
-      const mixBox = document.getElementById('mInspiredMixes');
-      mixBox.innerHTML = '';
-      if (!tracks.length) {
-        mixBox.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">Sin mixes todavía. Se generarán al reproducir tus canciones.</div>';
-      } else {
-        tracks.map((t, idx) => ({ ...t, idx, sc: (trackPlays[getTrackKey(t)] || 0) * 2 + (artistPlays[t.artist] || 0) }))
-          .sort((a, b) => b.sc - a.sc).slice(0, 6).forEach(it => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'm-mix-tile';
-            b.innerHTML = `<div class="m-thumb">${it.cover ? `<img src="${it.cover}" alt="">` : `<span>${it.title.slice(0, 2).toUpperCase()}</span>`}</div><div style="min-width:0; flex:1;"><div style="font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${it.title}</div><div style="font-size:12px; color:#a3a3b2;">${it.artist}</div></div>`;
-            b.onclick = () => playTrackAt(it.idx, 'Mixes inspirados por');
-            mixBox.appendChild(b);
-          });
-      }
-
-      const gBox = document.getElementById('mGenresGrid');
-      gBox.innerHTML = '';
-      if (!tracks.length) {
-        gBox.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">Sube canciones para ver categorías musicales.</div>';
-      } else {
-        ['Regional & Corridos', 'Urbano & Beat', 'Pop & Alternativo', 'Electrónica'].forEach((g, i) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'm-mix-tile';
-          b.innerHTML = `<div class="m-thumb"><span>G${i + 1}</span></div><div><div style="font-size:14px; font-weight:600;">${g}</div><div style="font-size:12px; color:#a3a3b2;">Lo mejor de cada género</div></div>`;
-          b.onclick = () => playTrackAt(i % tracks.length, g);
-          gBox.appendChild(b);
-        });
-      }
-
-      const topBox = document.getElementById('mMostPlayedGrid');
-      topBox.innerHTML = '';
-      if (!tracks.length) {
-        topBox.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">No hay canciones escuchadas todavía.</div>';
-      } else {
-        tracks.map((t, idx) => ({ ...t, idx, pl: trackPlays[getTrackKey(t)] || 0 }))
-          .sort((a, b) => b.pl - a.pl).forEach(s => {
-            const c = document.createElement('button');
-            c.type = 'button';
-            c.className = 'm-song-card';
-            c.innerHTML = `<div class="m-sq-cover">${s.cover ? `<img src="${s.cover}" alt="">` : `<span>${s.title.slice(0, 2).toUpperCase()}</span>`}</div><div style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.title}</div><div style="font-size:11px; color:#a3a3b2;">${s.artist} · ${s.pl} reprod.</div>`;
-            c.onclick = () => playTrackAt(s.idx, 'Canciones más escuchadas');
-            topBox.appendChild(c);
-          });
-      }
-
-      const wkBox = document.getElementById('mWeeklyGrid');
-      wkBox.innerHTML = '';
-      const weeklyList = getWeeklyDayPlaylists();
-      if (!weeklyList.length) {
-        wkBox.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">Sin álbumes de la semana todavía.</div>';
-      } else {
-        weeklyList.forEach(pl => {
-          const first = tracks.find(t => t.id === pl.trackIds[0]) || tracks[0];
-          const card = document.createElement('div');
-          card.className = 'm-weekly-card';
-
-          const covDiv = document.createElement('div');
-          covDiv.className = 'm-sq-cover';
-          covDiv.style.cursor = 'pointer';
-          covDiv.innerHTML = first?.cover ? `<img src="${first.cover}" alt="">` : `<span>${pl.dayName.slice(0, 2).toUpperCase()}</span>`;
-          covDiv.onclick = () => playPlaylistByIds(pl.trackIds, pl.title);
-
-          const titleDiv = document.createElement('div');
-          titleDiv.style.cssText = 'font-size:14px; font-weight:700;';
-          titleDiv.textContent = pl.title;
-
-          const subDiv = document.createElement('div');
-          subDiv.style.cssText = 'font-size:11px; color:#a3a3b2;';
-          subDiv.textContent = pl.subtitle;
-
-          const actRow = document.createElement('div');
-          actRow.style.cssText = 'display:flex; gap:6px; flex-wrap:wrap;';
-
-          const playBtn = document.createElement('button');
-          playBtn.type = 'button';
-          playBtn.className = 'btn';
-          playBtn.style.cssText = 'padding:4px 9px; font-size:11px;';
-          playBtn.textContent = '▶ Reproducir';
-          playBtn.onclick = () => playPlaylistByIds(pl.trackIds, pl.title);
-          actRow.appendChild(playBtn);
-
-          const stateBtn = document.createElement('button');
-          stateBtn.type = 'button';
-          stateBtn.className = 'btn';
-          stateBtn.style.cssText = 'padding:4px 9px; font-size:11px;';
-          if (!pl.isSaved) {
-            stateBtn.style.background = '#54338a';
-            stateBtn.textContent = 'Guardar';
-            stateBtn.onclick = () => saveWeeklyPermanent(pl.dayName);
-          } else {
-            stateBtn.textContent = 'Eliminar';
-            stateBtn.onclick = () => deleteWeeklyPermanent(pl.dayName);
-          }
-          actRow.appendChild(stateBtn);
-
-          card.append(covDiv, titleDiv, subDiv, actRow);
-          wkBox.appendChild(card);
-        });
-      }
-
-      document.getElementById('mFavCount').textContent = `${likedIds.length} canciones`;
-      document.getElementById('mPlCount').textContent = `${userPlaylists.length}`;
-      const allBox = document.getElementById('mAllSongsGrid');
-      allBox.innerHTML = '';
-      if (!tracks.length) {
-        allBox.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">No hay canciones en tu biblioteca. Sube archivos desde Inicio.</div>';
-      } else {
-        tracks.forEach((t, idx) => {
-          const row = document.createElement('button');
-          row.type = 'button';
-          row.className = 'm-lib-row';
-          row.innerHTML = `<div class="m-thumb" style="width:44px; height:44px;">${t.cover ? `<img src="${t.cover}" alt="">` : `<span>${t.title.slice(0, 2).toUpperCase()}</span>`}</div><div style="min-width:0; flex:1;"><div style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.title}</div><div style="font-size:11px; color:#a3a3b2;">${t.artist}</div></div>`;
-          row.onclick = () => playTrackAt(idx, 'Biblioteca');
-          allBox.appendChild(row);
-        });
-      }
-
-      const plBox = document.getElementById('mPlaylistsGrid');
-      plBox.innerHTML = '';
-      const addTile = document.createElement('button');
-      addTile.type = 'button';
-      addTile.className = 'm-pl-tile';
-      addTile.innerHTML = `<div class="m-pl-cover">+</div><span style="font-size:13px; font-weight:600;">Crear playlist</span>`;
-      addTile.onclick = () => openPlaylistModal(Math.max(0, currentTrackIdx), true);
-      plBox.appendChild(addTile);
-
-      userPlaylists.forEach(pl => {
-        const tile = document.createElement('button');
-        tile.type = 'button';
-        tile.className = 'm-pl-tile';
-        const plTracks = (pl.tracks || []).map(id => tracks.find(t => t.id === id)).filter(Boolean);
-        const covers = plTracks.map(t => t.cover).filter(Boolean).slice(0, 4);
-        let covHtml = `<div class="m-pl-cover"><span>${pl.name.slice(0, 2).toUpperCase()}</span></div>`;
-        if (covers.length === 4) covHtml = `<div class="m-pl-cover mosaic">${covers.map(c => `<img src="${c}" alt="">`).join('')}</div>`;
-        else if (covers.length > 0) covHtml = `<div class="m-pl-cover"><img src="${covers[0]}" alt=""></div>`;
-        tile.innerHTML = `${covHtml}<span style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${pl.name}</span><span style="font-size:11px; color:#a3a3b2;">${plTracks.length} canciones</span>`;
-        tile.onclick = () => playPlaylistByIds(pl.tracks || [], pl.name);
-        plBox.appendChild(tile);
-      });
-
-      renderMusicSearch();
+      const isPlaying = currentTrackIdx >= 0 && !audioEl.paused;
+      playSvg.innerHTML = isPlaying
+        ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+        : '<polygon points="6 4 20 12 6 20 6 4"/>';
     }
 
-    function renderMusicSearch() {
-      const q = (document.getElementById('mSearchInput')?.value || '').trim().toLowerCase();
-      const box = document.getElementById('mSearchResults');
-      box.innerHTML = '';
-      if (!tracks.length) {
-        box.innerHTML = '<div class="m-empty-note" style="grid-column:1/-1;">No hay canciones cargadas para buscar.</div>';
-        return;
-      }
-      tracks.forEach((t, idx) => {
-        if (q && !`${t.title} ${t.artist}`.toLowerCase().includes(q)) return;
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'm-lib-row';
-        row.innerHTML = `<div class="m-thumb" style="width:44px; height:44px;">${t.cover ? `<img src="${t.cover}" alt="">` : `<span>${t.title.slice(0, 2).toUpperCase()}</span>`}</div><div><div style="font-size:13px; font-weight:600;">${t.title}</div><div style="font-size:11px; color:#a3a3b2;">${t.artist}</div></div>`;
-        row.onclick = () => playTrackAt(idx, 'Búsqueda');
-        box.appendChild(row);
-      });
+    function applyDynamicTheme(imgEl) {
+      const overlay = document.getElementById('npOverlay');
+      const base = getDominantColor(imgEl, '#4e2a8c');
+      overlay.style.background = base;
+      overlay.classList.toggle('light-theme', isLightColor(base));
     }
 
-    function playPlaylistByIds(ids, label) {
-      if (!ids || !ids.length) return;
-      const idx = tracks.findIndex(t => t.id === ids[0]);
-      if (idx >= 0) playTrackAt(idx, label);
-    }
-
-    function syncLikeUI(trackId) {
-      const liked = trackId ? likedIds.includes(trackId) : false;
-      const col = liked ? '#ffffff' : 'rgba(255,255,255,0.45)';
-      document.getElementById('mMiniLikeBtn').style.color = col;
-      document.getElementById('npLikeBtn').style.color = col;
-    }
-
-    function toggleCurrentLike() {
-      const tr = tracks[currentTrackIdx];
-      if (!tr) return;
-      if (likedIds.includes(tr.id)) likedIds = likedIds.filter(id => id !== tr.id);
-      else likedIds.push(tr.id);
-      persistMusicState();
-      syncLikeUI(tr.id);
-      renderMusicAll();
-    }
-
-    function setPlayVisual(playing) {
-      document.getElementById('mMiniPlayer').classList.toggle('playing', playing);
-      const pauseSvg = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
-      const playSvg = '<polygon points="6 4 20 12 6 20 6 4"/>';
-      document.getElementById('mMiniPlaySvg').innerHTML = playing ? pauseSvg : playSvg;
-      document.getElementById('npPlaySvg').innerHTML = playing ? pauseSvg : playSvg;
-      syncSplitPlayerCard();
-    }
-
-    async function playTrackAt(idx, srcLabel = 'Biblioteca local') {
-      const tr = tracks[idx];
-      if (!tr) return;
-      currentTrackIdx = idx;
-      vidEl.pause();
-      document.getElementById('mFloatingMini').style.display = 'block';
-
-      document.getElementById('mMiniTitle').textContent = tr.title;
-      document.getElementById('mMiniArtist').textContent = tr.artist;
-      document.getElementById('npTitle').textContent = tr.title;
-      document.getElementById('npSub').textContent = `${tr.artist} - ${tr.album || tr.title}`;
-      document.getElementById('npSource').textContent = srcLabel;
-
+    function updateNowPlayingUI() {
+      const t = tracks[currentTrackIdx];
+      document.getElementById('npSource').textContent = activePlaylistName;
       const cov = document.getElementById('npCover');
-      cov.innerHTML = `${tr.cover ? `<img src="${tr.cover}" alt="">` : `<span>${tr.title.slice(0, 2).toUpperCase()}</span>`}
-        <button class="np-lyrics-badge" type="button" onclick="toggleLyrics()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
-          </svg>
-          <span>Letras</span>
-        </button>`;
+      const badge = cov.querySelector('.np-lyrics-badge');
 
-      if (tr.cover) {
-        const th = await extractCoverTheme(tr.cover);
-        if (th) { tr.color = th.color; tr.light = th.light; }
-      }
-      applyCoverTheme(tr);
-      syncLikeUI(tr.id);
-      syncSplitPlayerCard();
-
-      artistPlays[tr.artist] = (artistPlays[tr.artist] || 0) + 1;
-      const tk = getTrackKey(tr);
-      trackPlays[tk] = (trackPlays[tk] || 0) + 1;
-      const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-      const todayName = days[new Date().getDay()];
-      if (!dayHistory[todayName]) dayHistory[todayName] = [];
-      if (!dayHistory[todayName].includes(tr.id)) dayHistory[todayName].push(tr.id);
-      if (!dayHistory[todayName + '_ts']) dayHistory[todayName + '_ts'] = Date.now();
-
-      persistMusicState();
-      renderMusicAll();
-
-      if (tr.url) {
-        audEl.src = tr.url;
-        applyVol();
-        audEl.play().then(() => setPlayVisual(true)).catch(() => setPlayVisual(false));
-      }
-    }
-
-    function togglePlayPause() {
-      if (!audEl.src && tracks.length) {
-        playTrackAt(Math.max(0, currentTrackIdx), 'Panel Split');
+      if (!t) {
+        document.getElementById('npTitle').textContent = 'Sin canción';
+        document.getElementById('npSub').textContent = 'Selecciona un archivo de audio';
+        cov.innerHTML = '<span>♪</span>';
+        if (badge) cov.appendChild(badge);
+        document.getElementById('npOverlay').style.background = '#4e2a8c';
+        document.getElementById('npOverlay').classList.remove('light-theme');
         return;
       }
-      if (!audEl.src) return;
-      if (audEl.paused) {
-        audEl.play().then(() => setPlayVisual(true)).catch(() => {});
+
+      document.getElementById('npTitle').textContent = t.title;
+      document.getElementById('npSub').textContent = t.artist;
+      cov.innerHTML = '';
+      if (t.coverUrl) {
+        const img = document.createElement('img');
+        img.src = t.coverUrl;
+        img.alt = '';
+        img.onload = () => applyDynamicTheme(img);
+        cov.appendChild(img);
+        applyDynamicTheme(img);
       } else {
-        audEl.pause();
-        setPlayVisual(false);
+        const sp = document.createElement('span');
+        sp.textContent = t.title.charAt(0).toUpperCase();
+        cov.appendChild(sp);
+        applyDynamicTheme(null);
       }
+      if (badge) cov.appendChild(badge);
+
+      const isPlaying = !audioEl.paused;
+      document.getElementById('npPlaySvg').innerHTML = isPlaying
+        ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+        : '<polygon points="6 4 20 12 6 20 6 4"/>';
+
+      const liked = likedIds.has(t.id);
+      document.getElementById('npLikeBtn').style.color = liked ? '#ff4d6d' : 'currentColor';
+      document.getElementById('npRepBtn').style.opacity = repeatMode ? '1' : '0.55';
+      document.getElementById('npShufBtn').style.opacity = shuffleOn ? '1' : '0.55';
     }
 
-    function playNextTrack() {
-      if (!tracks.length) return;
-      playTrackAt((currentTrackIdx + 1) % tracks.length, document.getElementById('npSource').textContent);
-    }
-    function playPrevTrack() {
-      if (!tracks.length) return;
-      playTrackAt((currentTrackIdx - 1 + tracks.length) % tracks.length, document.getElementById('npSource').textContent);
-    }
-    function shuffleTracks() {
-      if (!tracks.length) return;
-      playTrackAt(Math.floor(Math.random() * tracks.length), 'Aleatorio');
-    }
-    function toggleRepeat() {
-      repeatMode = !repeatMode;
-      audEl.loop = repeatMode;
-      document.getElementById('npRepBtn').style.opacity = repeatMode ? '1' : '0.45';
-    }
-    function startSongMix() {
-      if (!tracks.length) return;
-      const ar = tracks[currentTrackIdx]?.artist;
-      const rel = tracks.filter(t => t.artist === ar);
-      const tgt = rel.length ? rel[0] : tracks[(currentTrackIdx + 1) % tracks.length];
-      playTrackAt(tracks.indexOf(tgt), `Mix de ${ar || 'canción'}`);
-    }
-    function toggleLyrics() {
-      const b = document.getElementById('npLyricsBox');
-      const tr = tracks[currentTrackIdx];
-      b.style.display = b.style.display === 'none' ? 'block' : 'none';
-      b.textContent = tr ? `${tr.title} — ${tr.artist}` : '';
-    }
-    function shareTrack() {
-      const tr = tracks[currentTrackIdx];
-      if (navigator.share && tr) navigator.share({ title: tr.title, text: `${tr.title} - ${tr.artist}` }).catch(() => {});
+    function updateMiniPlayer() {
+      const wrap = document.getElementById('mFloatingMini');
+      const bar = document.getElementById('mMiniPlayer');
+      const t = tracks[currentTrackIdx];
+      if (!t) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      document.getElementById('mMiniTitle').textContent = t.title;
+      document.getElementById('mMiniArtist').textContent = t.artist;
+      const isPlaying = !audioEl.paused;
+      bar.classList.toggle('playing', isPlaying);
+      document.getElementById('mMiniPlaySvg').innerHTML = isPlaying
+        ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+        : '<polygon points="6 4 20 12 6 20 6 4"/>';
+      document.getElementById('mMiniLikeBtn').style.color = likedIds.has(t.id) ? '#ff4d6d' : '#ffffff';
     }
 
-    function openNowPlaying() {
-      if (!tracks.length || currentTrackIdx < 0) return;
-      applyCoverTheme(tracks[currentTrackIdx] || {});
-      document.getElementById('npOverlay').classList.add('open');
+    function fmtTime(s) {
+      if (!s || Number.isNaN(s)) return '0:00';
+      const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+      return `${m}:${sec < 10 ? '0' : ''}${sec}`;
     }
-    function closeNowPlaying() { document.getElementById('npOverlay').classList.remove('open'); }
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (!audioEl.duration) return;
+      document.getElementById('npSeek').value = (audioEl.currentTime / audioEl.duration) * 100;
+      document.getElementById('npCur').textContent = fmtTime(audioEl.currentTime);
+      document.getElementById('npDur').textContent = fmtTime(audioEl.duration);
+    });
+
+    function seekAudio(val) { if (audioEl.duration) audioEl.currentTime = (val / 100) * audioEl.duration; }
+
+    audioEl.addEventListener('ended', () => {
+      if (repeatMode === 2) { audioEl.currentTime = 0; audioEl.play().catch(() => {}); }
+      else if (queuePos < queue.length - 1 || repeatMode === 1 || shuffleOn) playNextTrack();
+      else { updateNowPlayingUI(); updateMiniPlayer(); syncSplitPlayerCard(); }
+    });
+
+    audioEl.addEventListener('play', () => { updateNowPlayingUI(); updateMiniPlayer(); syncSplitPlayerCard(); });
+    audioEl.addEventListener('pause', () => { updateNowPlayingUI(); updateMiniPlayer(); syncSplitPlayerCard(); });
 
     function openQueueSheet() {
-      document.getElementById('queueCountTxt').textContent = `${tracks.length} canciones en cola`;
-      const rows = document.getElementById('queueRows');
-      rows.innerHTML = '';
-      if (!tracks.length) {
-        rows.innerHTML = '<div class="m-empty-note">No hay canciones en la cola todavía.</div>';
-      } else {
-        tracks.forEach((t, i) => {
-          const r = document.createElement('div');
-          r.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 4px; border-bottom:1px solid rgba(255,255,255,0.06); cursor:pointer;';
-          r.innerHTML = `<div style="display:flex; align-items:center; gap:12px; min-width:0;"><div class="m-thumb" style="width:46px; height:46px;">${t.cover ? `<img src="${t.cover}" alt="">` : `<span>${t.title.slice(0, 2).toUpperCase()}</span>`}</div><div style="min-width:0;"><div style="font-size:14px; font-weight:700;">${t.title} ${i === currentTrackIdx ? '♪' : ''}</div><div style="font-size:12px; color:#a3a3b2;">De ${t.artist} - ${t.album || t.title}</div></div></div><span style="color:#a3a3b2;">☰</span>`;
-          r.onclick = () => { closeQueueSheet(); playTrackAt(i, 'En reproducción'); };
-          rows.appendChild(r);
-        });
-      }
+      document.getElementById('queueCountTxt').textContent = `${queue.length} ${queue.length === 1 ? 'canción' : 'canciones'}`;
+      const box = document.getElementById('queueRows');
+      box.innerHTML = '';
+      queue.forEach((tIdx, pos) => {
+        const t = tracks[tIdx];
+        if (!t) return;
+        const row = document.createElement('div');
+        row.className = 'row-line';
+        const thumb = t.coverUrl ? `<img src="${t.coverUrl}" alt="" style="width:42px; height:42px; border-radius:6px; object-fit:cover;" />` : `<div style="width:42px; height:42px; border-radius:6px; background:#23232e; display:grid; place-items:center; font-weight:700;">${t.title.charAt(0).toUpperCase()}</div>`;
+        row.innerHTML = `<div style="display:flex; align-items:center; gap:12px; min-width:0; flex:1; cursor:pointer;">${thumb}<div style="min-width:0;"><div style="font-size:15px; font-weight:600; color:${pos === queuePos ? '#a855f7' : '#f5f5f8'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.title}</div><div style="font-size:12px; color:#a3a3b2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.artist}</div></div></div><span style="color:#a3a3b2; font-size:18px; cursor:pointer;">⋮</span>`;
+        row.firstChild.onclick = () => { queuePos = pos; loadTrackAt(tIdx, true); closeQueueSheet(); };
+        row.lastChild.onclick = () => openPlaylistModal(tIdx);
+        box.appendChild(row);
+      });
       document.getElementById('queueSheet').classList.add('open');
     }
+
     function closeQueueSheet() { document.getElementById('queueSheet').classList.remove('open'); }
 
-    function openPlaylistModal(trackIdx, focusNew = false) {
-      pendingAddIdx = trackIdx >= 0 ? trackIdx : currentTrackIdx;
+    function openPlaylistModal(tIdx, forceNewForm = false) {
+      modalTrackIdx = tIdx;
+      document.getElementById('newPlForm').style.display = forceNewForm ? 'flex' : 'none';
       const list = document.getElementById('plModalList');
       list.innerHTML = '';
-
-      const favB = document.createElement('button');
-      favB.type = 'button';
-      favB.className = 'm-lib-row';
-      favB.innerHTML = `<div class="m-thumb" style="width:42px; height:42px; background:#54338a;">♥</div><div><div style="font-size:14px; font-weight:700;">Canciones favoritas</div><div style="font-size:11px; color:#a3a3b2;">${likedIds.length} canciones</div></div>`;
-      favB.onclick = () => {
-        const id = tracks[pendingAddIdx]?.id;
-        if (id && !likedIds.includes(id)) likedIds.push(id);
-        persistMusicState();
-        renderMusicAll(); closePlaylistModal();
-      };
-      list.appendChild(favB);
-
-      userPlaylists.forEach(pl => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'm-lib-row';
-        b.innerHTML = `<div class="m-thumb" style="width:42px; height:42px;">♪</div><div><div style="font-size:14px; font-weight:700;">${pl.name}</div><div style="font-size:11px; color:#a3a3b2;">${(pl.tracks || []).length} canciones</div></div>`;
-        b.onclick = () => {
-          const id = tracks[pendingAddIdx]?.id;
-          if (id && !pl.tracks.includes(id)) pl.tracks.push(id);
-          persistMusicState();
-          renderMusicAll(); closePlaylistModal();
-        };
-        list.appendChild(b);
-      });
-
-      document.getElementById('newPlForm').style.display = focusNew ? 'flex' : 'none';
-      document.getElementById('plModal').classList.add('open');
-      if (focusNew) setTimeout(() => document.getElementById('newPlInput').focus(), 50);
-    }
-    function showNewPlForm() { document.getElementById('newPlForm').style.display = 'flex'; document.getElementById('newPlInput').focus(); }
-    function createAndAddPlaylist() {
-      const inp = document.getElementById('newPlInput');
-      const name = (inp.value || '').trim();
-      if (!name) return;
-      const tid = tracks[pendingAddIdx]?.id;
-      userPlaylists.push({ id: 'pl-' + Date.now(), name, tracks: tid ? [tid] : [] });
-      inp.value = '';
-      persistMusicState();
-      renderMusicAll();
-      closePlaylistModal();
-    }
-    function closePlaylistModal() { document.getElementById('plModal').classList.remove('open'); }
-
-    function fmtSec(s) {
-      if (!s || Number.isNaN(s)) return '0:00';
-      return `${Math.floor(s / 60)}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
-    }
-    audEl.addEventListener('timeupdate', () => {
-      if (!audEl.duration) return;
-      document.getElementById('npSeek').value = (audEl.currentTime / audEl.duration) * 100;
-      document.getElementById('npCur').textContent = fmtSec(audEl.currentTime);
-      document.getElementById('npDur').textContent = fmtSec(audEl.duration);
-    });
-    audEl.addEventListener('play', () => setPlayVisual(true));
-    audEl.addEventListener('pause', () => setPlayVisual(false));
-    function seekAudio(pct) { if (audEl.duration) audEl.currentTime = (pct / 100) * audEl.duration; }
-    audEl.addEventListener('ended', () => { if (!repeatMode) playNextTrack(); });
-
-    /* Acumula canciones al subir archivos adicionales sin borrar las anteriores */
-    document.getElementById('audInput').addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      const hadExisting = tracks.length > 0;
-      const startIndex = tracks.length;
-      const loaded = [];
-
-      for (let i = 0; i < files.length; i++) {
-        const f = files[i];
-        const clean = f.name.replace(/\.[^/.]+$/, '').trim();
-        const parts = clean.split(' - ');
-        const artist = parts.length >= 2 ? parts[0].trim() : 'Artista local';
-        const title = parts.length >= 2 ? parts.slice(1).join(' - ').trim() : clean;
-        const cover = await readCover(f);
-        loaded.push({
-          id: 'loc-' + (startIndex + i) + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          title,
-          artist,
-          album: title,
-          color: '#4e2a8c',
-          light: false,
-          url: URL.createObjectURL(f),
-          cover: cover || ''
+      if (!playlists.length) {
+        list.innerHTML = '<div style="font-size:13px; color:#a3a3b2;">Aún no tienes playlists creadas.</div>';
+      } else {
+        playlists.forEach((pl) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'list-btn';
+          btn.style.display = 'flex';
+          btn.style.alignItems = 'center';
+          btn.style.gap = '10px';
+          btn.innerHTML = `${buildMosaicHTML(pl.trackIds).replace('class="m-pl-cover', 'style="width:42px;height:42px;font-size:18px;" class="m-pl-cover')}<div><div style="font-weight:700;">${pl.name}</div><div style="font-size:11px; color:#a3a3b2;">${pl.trackIds.length} canciones</div></div>`;
+          btn.onclick = () => {
+            if (modalTrackIdx >= 0 && tracks[modalTrackIdx] && !pl.trackIds.includes(tracks[modalTrackIdx].id)) {
+              pl.trackIds.push(tracks[modalTrackIdx].id);
+            }
+            closePlaylistModal();
+            renderLibrary();
+          };
+          list.appendChild(btn);
         });
       }
+      document.getElementById('plModal').classList.add('open');
+    }
 
-      tracks = [...tracks, ...loaded];
-      e.target.value = '';
-      renderMusicAll();
+    function closePlaylistModal() { document.getElementById('plModal').classList.remove('open'); }
+    function showNewPlForm() { document.getElementById('newPlForm').style.display = 'flex'; document.getElementById('newPlInput').focus(); }
 
-      if (!hadExisting) {
-        playTrackAt(0, 'Biblioteca local');
-      } else {
-        syncSplitPlayerCard();
+    function createAndAddPlaylist() {
+      const name = document.getElementById('newPlInput').value.trim();
+      if (!name) return;
+      const trackIds = (modalTrackIdx >= 0 && tracks[modalTrackIdx]) ? [tracks[modalTrackIdx].id] : [];
+      playlists.push({ id: 'pl_' + Date.now(), name, trackIds });
+      document.getElementById('newPlInput').value = '';
+      closePlaylistModal();
+      renderLibrary();
+    }
+
+    /* ===================== ARRASTRE Y REORDENAMIENTO EN CUADRÍCULA DE APPS ===================== */
+    let isReorderingApps = false;
+    let isDraggingAppIcon = false;
+    let dragSourceBtn = null;
+    let dragCloneEl = null;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let edgeSwitchTimer = null;
+
+    function getActiveGridEl() {
+      return currentMenuPageNum === 2 ? document.getElementById('gridP2') : document.getElementById('gridP1');
+    }
+
+    function setReorderMode(active) {
+      isReorderingApps = active;
+      const card = document.getElementById('appsGridCard');
+      const topBar = document.getElementById('appsReorderTopBar');
+      if (card) card.classList.toggle('reordering-active', active);
+      if (topBar) topBar.classList.toggle('visible', active);
+      if (!active) {
+        document.getElementById('edgeZoneLeft')?.classList.remove('active');
+        document.getElementById('edgeZoneRight')?.classList.remove('active');
+        document.getElementById('reorderHidePill')?.classList.remove('hover-danger');
+        clearTimeout(edgeSwitchTimer);
+        edgeSwitchTimer = null;
       }
-    });
+    }
 
-    /* Inicialización automática al abrir la app: inicia en pantalla del menú de aplicaciones ('apps') */
+    function createFloatingDragClone(sourceBtn, clientX, clientY) {
+      removeFloatingDragClone();
+      const clone = sourceBtn.cloneNode(true);
+      clone.classList.add('drag-floating-clone');
+      clone.classList.remove('drag-slot-placeholder');
+      clone.style.left = `${clientX}px`;
+      clone.style.top = `${clientY}px`;
+      document.body.appendChild(clone);
+      dragCloneEl = clone;
+    }
+
+    function removeFloatingDragClone() {
+      if (dragCloneEl && dragCloneEl.parentNode) {
+        dragCloneEl.parentNode.removeChild(dragCloneEl);
+      }
+      dragCloneEl = null;
+    }
+
+    function findTargetTileAtPoint(clientX, clientY, sourceBtn) {
+      const grid = getActiveGridEl();
+      if (!grid) return null;
+      const candidates = Array.from(grid.querySelectorAll('.tile-btn')).filter(
+        b => b !== sourceBtn && b.style.display !== 'none'
+      );
+      let bestBtn = null;
+      let bestDist = Infinity;
+
+      for (const b of candidates) {
+        const rect = b.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const inside = clientX >= rect.left - 8 && clientX <= rect.right + 8 &&
+                       clientY >= rect.top - 8 && clientY <= rect.bottom + 8;
+        const dist = Math.hypot(clientX - cx, clientY - cy);
+        if (inside && dist < bestDist) {
+          bestDist = dist;
+          bestBtn = b;
+        }
+      }
+      return bestBtn;
+    }
+
+    function swapTileDomPositions(btnA, btnB) {
+      if (!btnA || !btnB || btnA === btnB || btnA.parentNode !== btnB.parentNode) return;
+      const parent = btnA.parentNode;
+      const nextA = btnA.nextSibling === btnB ? btnA : btnA.nextSibling;
+      parent.insertBefore(btnA, btnB);
+      parent.insertBefore(btnB, nextA);
+    }
+
+    function handleEdgePageTurn(clientX) {
+      const leftZone = document.getElementById('edgeZoneLeft');
+      const rightZone = document.getElementById('edgeZoneRight');
+      const railLeft = document.querySelector('.right-rail')?.getBoundingClientRect().left ?? (window.innerWidth - 74);
+
+      const nearLeft = clientX <= 42;
+      const nearRight = clientX >= railLeft - 42 && clientX <= railLeft;
+
+      leftZone?.classList.toggle('active', nearLeft && currentMenuPageNum === 2);
+      rightZone?.classList.toggle('active', nearRight && currentMenuPageNum === 1);
+
+      if (nearLeft && currentMenuPageNum === 2 && !edgeSwitchTimer) {
+        edgeSwitchTimer = setTimeout(() => {
+          setPageDot(1);
+          edgeSwitchTimer = null;
+        }, 420);
+      } else if (nearRight && currentMenuPageNum === 1 && !edgeSwitchTimer) {
+        edgeSwitchTimer = setTimeout(() => {
+          setPageDot(2);
+          edgeSwitchTimer = null;
+        }, 420);
+      } else if (!nearLeft && !nearRight && edgeSwitchTimer) {
+        clearTimeout(edgeSwitchTimer);
+        edgeSwitchTimer = null;
+      }
+    }
+
+    function checkHidePillHover(clientX, clientY) {
+      const pill = document.getElementById('reorderHidePill');
+      if (!pill || !isReorderingApps) return false;
+      const rect = pill.getBoundingClientRect();
+      const over = clientX >= rect.left - 12 && clientX <= rect.right + 12 &&
+                   clientY >= rect.top - 12 && clientY <= rect.bottom + 12;
+      pill.classList.toggle('hover-danger', over);
+      return over;
+    }
+
+    function attachAppTileDragListeners() {
+      document.querySelectorAll('#page-apps .tile-btn').forEach((btn) => {
+        let pressTimer = null;
+        let pointerActive = false;
+
+        const clearPressTimer = () => {
+          if (pressTimer) {
+            clearTimeout(pressTimer);
+            pressTimer = null;
+          }
+        };
+
+        btn.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          pointerActive = true;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+
+          clearPressTimer();
+          pressTimer = setTimeout(() => {
+            if (!pointerActive) return;
+            setReorderMode(true);
+            isDraggingAppIcon = true;
+            dragSourceBtn = btn;
+            btn.classList.add('drag-slot-placeholder');
+            createFloatingDragClone(btn, dragStartX, dragStartY);
+          }, 420);
+        });
+
+        btn.addEventListener('pointermove', (e) => {
+          if (!pointerActive) return;
+          if (!isDraggingAppIcon) {
+            if (Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) > 10) {
+              clearPressTimer();
+            }
+            return;
+          }
+
+          e.preventDefault();
+          if (dragCloneEl) {
+            dragCloneEl.style.left = `${e.clientX}px`;
+            dragCloneEl.style.top = `${e.clientY}px`;
+          }
+
+          checkHidePillHover(e.clientX, e.clientY);
+          handleEdgePageTurn(e.clientX);
+
+          const targetBtn = findTargetTileAtPoint(e.clientX, e.clientY, dragSourceBtn);
+          if (targetBtn) {
+            swapTileDomPositions(dragSourceBtn, targetBtn);
+          }
+        });
+
+        const finishPointer = (e) => {
+          clearPressTimer();
+          if (!pointerActive) return;
+          pointerActive = false;
+
+          if (isDraggingAppIcon && dragSourceBtn) {
+            const droppedOnHide = checkHidePillHover(e.clientX, e.clientY);
+            const appId = dragSourceBtn.getAttribute('data-app-id');
+            dragSourceBtn.classList.remove('drag-slot-placeholder');
+            removeFloatingDragClone();
+
+            if (droppedOnHide && appId && appId !== 'settings') {
+              hiddenAppsSet.add(appId);
+              saveHiddenApps();
+              applyMenuVisibility();
+            }
+
+            isDraggingAppIcon = false;
+            dragSourceBtn = null;
+            setReorderMode(false);
+            btn.dataset.suppressClick = '1';
+            setTimeout(() => { delete btn.dataset.suppressClick; }, 60);
+          }
+        };
+
+        btn.addEventListener('pointerup', finishPointer);
+        btn.addEventListener('pointercancel', finishPointer);
+        btn.addEventListener('click', (e) => {
+          if (btn.dataset.suppressClick === '1' || isDraggingAppIcon) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, true);
+      });
+
+      document.getElementById('page-apps')?.addEventListener('pointerdown', (e) => {
+        if (isReorderingApps && !isDraggingAppIcon && !e.target.closest('.tile-btn') && !e.target.closest('.apps-reorder-top-bar')) {
+          setReorderMode(false);
+        }
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-      requestImmediateFullscreen();
+      applyAppCustomizationsToMenu();
+      applyMenuVisibility();
+      attachAppTileDragListeners();
+      attachMenuSwipeGestures();
+      renderQuickDestinations();
+      syncPinModeButtons();
+      syncMapLayerButtons();
+      syncNetworkStatusUI();
+      setUiBrightness(100);
       openPage('apps');
       initRealMap();
-      syncMapLayerButtons();
-      requestImmediateGps(true);
-      syncPinModeButtons();
-      renderQuickDestinations();
-      renderMusicAll();
-      syncLikeUI(null);
-      syncSplitPlayerCard();
+      startLiveGps();
     });
-
-    window.addEventListener('resize', () => {
-      if (mapInstance) {
-        mapInstance.invalidateSize();
-      }
-    });
-
-    document.addEventListener('pointerdown', () => {
-      requestImmediateFullscreen();
-    }, { once: true, passive: true });
   </script>
 </body>
 </html>
